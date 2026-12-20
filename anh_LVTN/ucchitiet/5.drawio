@@ -1,0 +1,31 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram name="Page-1" id="SFSfYAnQbTW_jlcMZ6Zo">
+    <mxGraphModel dx="1042" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3500" pageHeight="3500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-1" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;UC05 — Quản lý hồ sơ và lịch sử đơn hàng&lt;/span&gt;" style="shape=swimlane;whiteSpace=wrap;html=1;startSize=40;horizontal=1;fontStyle=1;fontSize=15;swimlaneFillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="380" y="140" width="610" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-2" value="Xem hồ sơ cá nhân" style="ellipse;html=1;align=center;whiteSpace=wrap;shadow=0;verticalAlign=middle;" vertex="1" parent="fV1V_zIebNfOmpFyJ2D5-1">
+          <mxGeometry x="60" y="170" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-3" value="Cập nhật thông tin và ảnh đại diện" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="fV1V_zIebNfOmpFyJ2D5-1">
+          <mxGeometry x="340" y="400" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-4" value="Xác minh mật khẩu hiện tại" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="fV1V_zIebNfOmpFyJ2D5-1">
+          <mxGeometry x="350" y="290" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-5" value="Xem lịch sử đơn hàng cá nhân" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="fV1V_zIebNfOmpFyJ2D5-1">
+          <mxGeometry x="50" y="320" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-9" value="Đổi mật khẩu" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="fV1V_zIebNfOmpFyJ2D5-1">
+          <mxGeometry x="350" y="120" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fV1V_zIebNfOmpFyJ2D5-7" value="Học viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="225" y="380" width="45" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

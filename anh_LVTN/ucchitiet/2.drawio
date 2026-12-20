@@ -1,0 +1,34 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram name="Page-1" id="SFSfYAnQbTW_jlcMZ6Zo">
+    <mxGraphModel dx="1042" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3500" pageHeight="3500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6OtPF8dUl274IJW3zoXV-1" value="UC02 - Khám phá và xem thử khóa học" style="shape=swimlane;whiteSpace=wrap;html=1;startSize=40;horizontal=1;fontStyle=1;fontSize=15;swimlaneFillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="570" y="180" width="610" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-2" value="Xem trang chủ và danh sách khóa học" style="ellipse;html=1;align=center;whiteSpace=wrap;shadow=0;verticalAlign=middle;" vertex="1" parent="6OtPF8dUl274IJW3zoXV-1">
+          <mxGeometry x="40" y="160" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-3" value="Xem thử bài học miễn phí" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="6OtPF8dUl274IJW3zoXV-1">
+          <mxGeometry x="350" y="370" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-4" value="Tìm kiếm, lọc đa tiêu chí và sắp xếp" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="6OtPF8dUl274IJW3zoXV-1">
+          <mxGeometry x="340" y="100" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-5" value="Xem video giới thiệu" style="ellipse;html=1;align=center;whiteSpace=wrap;" vertex="1" parent="6OtPF8dUl274IJW3zoXV-1">
+          <mxGeometry x="340" y="230" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-12" value="Xem chi tiết khóa học" style="ellipse;html=1;align=center;whiteSpace=wrap;shadow=0;verticalAlign=middle;" vertex="1" parent="6OtPF8dUl274IJW3zoXV-1">
+          <mxGeometry x="40" y="290" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-11" value="Khách vãng lai" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="410" y="280" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="6OtPF8dUl274IJW3zoXV-14" value="Học viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="410" y="480" width="45" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

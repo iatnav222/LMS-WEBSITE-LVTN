@@ -3,11 +3,10 @@
 -- Target DBMS: MySQL 8.0+ / MariaDB 10.5+
 -- Storage Engine: InnoDB
 -- Character Set: utf8mb4 / Collation: utf8mb4_unicode_ci
--- Phiên bản: 1.1 (Cập nhật quan hệ coupons -> orders)
+-- Phiên bản: 2.0 (Chốt chính thức 21 bảng — loại bỏ lesson_comments)
 -- =====================================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS `lesson_comments`;
 DROP TABLE IF EXISTS `course_reviews`;
 DROP TABLE IF EXISTS `instructor_payouts`;
 DROP TABLE IF EXISTS `order_items`;
@@ -285,7 +284,7 @@ CREATE TABLE `orders` (
     `total_amount` DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
     `discount_amount` DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
     `final_amount` DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
-    `payment_method` ENUM('vnpay', 'momo', 'free') NOT NULL DEFAULT 'vnpay',
+    `payment_method` ENUM('vnpay', 'free') NOT NULL DEFAULT 'vnpay',
     `payment_status` ENUM('pending', 'completed', 'failed', 'refunded') NOT NULL DEFAULT 'pending',
     `transaction_id` VARCHAR(100) NULL DEFAULT NULL,
     `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
@@ -320,7 +319,7 @@ CREATE TABLE `instructor_payouts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- 6. COMMUNITY & INTERACTIONS MODULE
+-- 6. COURSE REVIEWS MODULE
 -- ---------------------------------------------------------------------
 
 CREATE TABLE `course_reviews` (
@@ -335,18 +334,4 @@ CREATE TABLE `course_reviews` (
     UNIQUE KEY `reviews_user_course_unique` (`user_id`, `course_id`),
     CONSTRAINT `fk_reviews_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_reviews_course_id` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `lesson_comments` (
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `lesson_id` BIGINT UNSIGNED NOT NULL,
-    `user_id` BIGINT UNSIGNED NOT NULL,
-    `parent_id` BIGINT UNSIGNED NULL DEFAULT NULL,
-    `content` TEXT NOT NULL,
-    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-    `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    PRIMARY KEY (`id`),
-    CONSTRAINT `fk_lesson_comments_lesson_id` FOREIGN KEY (`lesson_id`) REFERENCES `lessons` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `fk_lesson_comments_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `fk_lesson_comments_parent_id` FOREIGN KEY (`parent_id`) REFERENCES `lesson_comments` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

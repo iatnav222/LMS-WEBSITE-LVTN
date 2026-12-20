@@ -1,0 +1,79 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram id="diagram_overall" name="Overall Use Case Diagram">
+    <mxGraphModel dx="1603" dy="963" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_boundary" value="HỆ THỐNG HỌC TRỰC TUYẾN LMS" style="shape=swimlane;whiteSpace=wrap;html=1;startSize=40;horizontal=1;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="190" y="50" width="610" height="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_nv_1" value="UC01.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Đăng ký tài khoản&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="290" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_6" value="UC12.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Theo dõi học viên và phản hồi đánh giá&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="850" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_5" value="UC13.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Quản lý ví doanh thu và yêu cầu rút tiền&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="940" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-3" value="UC02.&amp;nbsp;&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;237&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Khám phá và xem thử khóa học&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="370" y="240" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-4" value="UC03.&amp;nbsp;&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;238&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Xác thực chứng chỉ công khai&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="370" y="380" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_4" value="UC17.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400; text-align: left;&quot;&gt;Đối soát tài chính, duyệt rút tiền và thống kê&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="920" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_3" value="UC16.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Quản trị tài khoản người dùng&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="830" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_2" value="UC15.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Quản lý danh mục và mã giảm giá&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="740" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_1" value="UC14.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Kiểm duyệt và xuất bản khóa học&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="580" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_3" value="UC11.&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;246&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý khóa học và soạn giáo trình&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="760" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_2" value="UC10.&amp;nbsp;&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;245&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý hồ sơ giảng viên&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="560" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_1" value="UC04.&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;239&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Đăng nhập và đăng xuất&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="650" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_5" value="UC09.&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Nhận chứng chỉ và đánh giá khóa học&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="480" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_4" value="UC08.&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Làm bài kiểm tra trắc nghiệm&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="390" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_3" value="UC07.&amp;nbsp;&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: left;&quot;&gt;Học tập trực tuyến và quản lý ghi chú&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="210" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_2" value="UC06.&amp;nbsp;&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;241&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý giỏ hàng và thanh toán&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="50" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_1" value="UC05.&amp;nbsp;&lt;div&gt;&lt;table style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-size: 14px; font-weight: 400; text-align: start;&quot; dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;234&quot;&gt;&lt;tbody dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;236&quot;&gt;&lt;tr dir=&quot;auto&quot; class=&quot;code-line&quot; data-line=&quot;240&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý hồ sơ và lịch sử đơn hàng&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=12;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="130" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="act_khachhang" value="Học viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="310" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="act_bantochuc" value="Giảng viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="740" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="act_nhanvien" value="Khách vãng lai" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="950" y="420" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="Quản trị viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="770" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-1" value="Cổng thanh toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="100" width="45" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

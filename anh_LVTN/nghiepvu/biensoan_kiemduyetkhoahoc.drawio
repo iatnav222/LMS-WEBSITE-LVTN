@@ -1,0 +1,151 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram name="Page-1" id="oHeAYRc0iy-ItZ3BwB7z">
+    <mxGraphModel dx="4168" dy="2504" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3500" pageHeight="3500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s7ysge08t5hCMO8-ksRG-1" value="Quản trị viên" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="508" y="1104" width="330" height="409" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-2" value="Hệ thống LMS" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="858" y="262" width="640" height="1554" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-3" value="Giảng viên" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="468" height="1796" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-4" value="Bắt đầu" style="rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="178" y="45" width="82" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-5" value="Tạo thông tin khóa học và định giá" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="89" y="134" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-6" value="Soạn chương, bài giảng đa khối, tài liệu và đề thi" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="159" y="415" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-7" value="Gửi yêu cầu phê duyệt khóa học" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="543" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-8" value="Xem lý do từ chối và chỉnh sửa nội dung" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="1713" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-9" value="Lưu khóa học ở trạng thái bản nháp" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="287" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-10" value="Có tối thiểu một bài học" style="rhombus;strokeWidth=2;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="671" width="232" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-11" value="Chuyển trạng thái chờ duyệt và khóa chỉnh sửa" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="976" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-12" value="Cập nhật xuất bản và hiển thị công khai" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1203" y="1585" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-13" value="Cập nhật từ chối, mở khóa chỉnh sửa và lưu lý do" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="893" y="1585" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-14" value="Kết thúc" style="rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="1733" width="86" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-15" value="Thẩm định nội dung và xem trước phòng học" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="543" y="1129" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-16" value="Đạt tiêu chuẩn xuất bản" style="rhombus;strokeWidth=2;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="557" y="1257" width="231" height="231" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-17" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-4" target="s7ysge08t5hCMO8-ksRG-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-18" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.39;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-5" target="s7ysge08t5hCMO8-ksRG-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="219" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-19" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.38;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-9" target="s7ysge08t5hCMO8-ksRG-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1178" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-20" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.28;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-6" target="s7ysge08t5hCMO8-ksRG-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="518" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-21" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.7;exitY=1;entryX=0;entryY=0.42;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-7" target="s7ysge08t5hCMO8-ksRG-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="279" y="646" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-22" value="Không" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.41;entryX=0.72;entryY=1;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-10" target="s7ysge08t5hCMO8-ksRG-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="384" y="646" />
+              <mxPoint x="384" y="518" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-23" value="Có" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-10" target="s7ysge08t5hCMO8-ksRG-11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-24" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.29;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-11" target="s7ysge08t5hCMO8-ksRG-15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1178" y="1104" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-25" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-15" target="s7ysge08t5hCMO8-ksRG-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-26" value="Phê duyệt" style="curved=1;startArrow=none;endArrow=block;exitX=0.76;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-16" target="s7ysge08t5hCMO8-ksRG-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="1513" />
+              <mxPoint x="1333" y="1549" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-27" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-12" target="s7ysge08t5hCMO8-ksRG-14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-28" value="Từ chối kèm lý do" style="curved=1;startArrow=none;endArrow=block;exitX=0.28;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-16" target="s7ysge08t5hCMO8-ksRG-13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="1513" />
+              <mxPoint x="1023" y="1549" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-29" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.38;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-13" target="s7ysge08t5hCMO8-ksRG-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1023" y="1688" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ysge08t5hCMO8-ksRG-30" value="" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0;entryX=0.48;entryY=1;rounded=0;" edge="1" parent="1" source="s7ysge08t5hCMO8-ksRG-8" target="s7ysge08t5hCMO8-ksRG-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="646" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,7 +1,7 @@
-# TÀI LIỆU THIẾT KẾ CƠ SỞ DỮ LIỆU HỆ THỐNG LMS (MINI-UDEMY)
+# TÀI LIỆU THIẾT KẾ CƠ SỞ DỮ LIỆU HỆ THỐNG LMS (EDUMASTER LMS)
 **Đề tài:** Xây dựng Website Quản lý Học tập Trực tuyến (LMS)  
-**Công nghệ:** Laravel Framework & Hệ quản trị CSDL MySQL / MariaDB  
-**Phiên bản tài liệu:** 1.1 (Cập nhật chuẩn hóa quan hệ bảng `coupons` và `orders`)
+**Công nghệ:** Laravel 12 (PHP 8.2) & Hệ quản trị CSDL MySQL / MariaDB (`lms_lvnt`)  
+**Phiên bản tài liệu:** 2.1 (Chốt chính thức **21 bảng thực thể** — đã loại bỏ bảng `lesson_comments`; lưu JSON đa khối EduMaster Studio trong `lesson_articles.content`)
 
 ---
 
@@ -15,7 +15,7 @@
    - [Phân hệ 3: Đánh giá & Kiểm tra Trắc nghiệm (4 bảng)](#phân-hệ-3-đánh-giá--kiểm-tra-trắc-nghiệm)
    - [Phân hệ 4: Tiến độ Học tập, Ghi chú & Chứng chỉ (4 bảng)](#phân-hệ-4-tiến-độ-học-tập-ghi-chú--chứng-chỉ)
    - [Phân hệ 5: Thương mại, Đơn hàng & Tài chính (4 bảng)](#phân-hệ-5-thương-mại-đơn-hàng--tài-chính)
-   - [Phân hệ 6: Tương tác & Cộng đồng (2 bảng)](#phân-hệ-6-tương-tác--cộng-đồng)
+   - [Phân hệ 6: Đánh giá & Phản hồi Khóa học (1 bảng)](#phân-hệ-6-đánh-giá--phản-hồi-khóa-học)
 5. [SƠ ĐỒ THỰC THỂ QUAN HỆ (ERD - MERMAID)](#5-sơ-đồ-thực-thể-quan-hệ-erd---mermaid)
 6. [HƯỚNG DẪN IMPORT VÀ CÔNG CỤ VẼ HÌNH BÁO CÁO](#6-hướng-dẫn-import-và-công-cụ-vẽ-hình-báo-cáo)
 
@@ -23,11 +23,11 @@
 
 ## 1. TỔNG QUAN HỆ THỐNG DỮ LIỆU
 
-Hệ thống cơ sở dữ liệu được thiết kế nhằm đáp ứng đầy đủ chu trình nghiệp vụ của một nền tảng **E-learning Marketplace** kết hợp giữa tính năng thương mại (như **Udemy**) và trải nghiệm học tập tuần tự, tương tác cao (như **F8**):
+Hệ thống cơ sở dữ liệu được thiết kế nhằm đáp ứng đầy đủ chu trình nghiệp vụ của một nền tảng **E-learning Marketplace** kết hợp giữa tính năng thương mại (như **Udemy**) và trải nghiệm học tập tương tác cao (như **F8**):
 * **Tính toàn vẹn tham chiếu (Referential Integrity):** Ràng buộc khóa ngoại nghiêm ngặt giữa các cấp: Danh mục $\rightarrow$ Khóa học $\rightarrow$ Chương $\rightarrow$ Bài học; Đơn hàng $\rightarrow$ Người dùng $\rightarrow$ Mã giảm giá $\rightarrow$ Chi tiết đơn hàng.
 * **Chuẩn hóa dữ liệu (Database Normalization):** Đạt chuẩn dạng chuẩn 3 (3NF), triệt tiêu dư thừa dữ liệu nhưng vẫn tối ưu hóa hiệu năng truy vấn cho trình phát bài giảng (Video Player).
 * **Kiểm toán & Đối soát tài chính (Audit Trail):** Mọi giao dịch tài chính đều được lưu vết đầy đủ từ giá mua gốc, mã giảm giá áp dụng (`coupon_id`), số tiền chiết khấu đến mã tham chiếu giao dịch cổng thanh toán.
-* **Quy mô:** Bao gồm **22 bảng thực thể** được chia thành 6 phân hệ chức năng rõ ràng.
+* **Quy mô:** Bao gồm **21 bảng thực thể** (100% được sử dụng trực tiếp trong mã nguồn), chia thành 6 phân hệ chức năng rõ ràng.
 
 ---
 
@@ -47,12 +47,11 @@ Mô hình dữ liệu ý niệm xác định các thực thể nghiệp vụ c�
 9. **ĐƠN HÀNG & CHI TIẾT (Order & Order Item):** Giao dịch mua bán khóa học và lưu trữ giá tại thời điểm giao dịch.
 10. **MÃ GIẢM GIÁ (Coupon):** Chính sách khuyến mãi áp dụng cho đơn hàng để chiết khấu giá trị thanh toán.
 11. **GHI DANH (Enrollment):** Quyền sở hữu khóa học của học viên.
-12. **TIẾN ĐỘ BÀI HỌC (Lesson Progress):** Trạng thái hoàn thành và vị trí dừng xem video (Resume Playback).
+12. **TIẾN ĐỘ BÀI HỌC (Lesson Progress):** Ghi nhận trạng thái hoàn thành bài học của học viên (hỗ trợ mở rộng vị trí dừng xem video `last_watch_second`).
 13. **GHI CHÚ (Lesson Note):** Ý kiến ghi chú của học viên gắn với mốc thời gian (Timestamp) cụ thể của video.
 14. **CHỨNG CHỈ (Certificate):** Văn bằng điện tử xác nhận hoàn thành khóa học kèm mã xác thực công khai.
 15. **RÚT TIỀN (Payout):** Yêu cầu chuyển doanh thu từ ví giảng viên về tài khoản ngân hàng.
 16. **ĐÁNH GIÁ (Review):** Nhận xét và số sao phản hồi chất lượng khóa học.
-17. **BÌNH LUẬN (Comment):** Thảo luận, hỏi đáp đa tầng dạng cây đệ quy dưới bài học.
 
 ### 2.2. Bản số quan hệ (Cardinality / Multiplicity)
 * `User` (1) —— (0..1) `Instructor Profile`
@@ -69,7 +68,6 @@ Mô hình dữ liệu ý niệm xác định các thực thể nghiệp vụ c�
 * `User` (1) —— (0..N) `Lesson Progress` (N) —— (1) `Lesson`
 * `User` (1) —— (0..N) `Lesson Note` (N) —— (1) `Lesson`
 * `User` (1) —— (0..N) `Certificate` (N) —— (1) `Course`
-* `Lesson Comment` (0..1) —— (0..N) `Lesson Comment` *(Mối quan hệ phản thân: Cây thảo luận lồng nhau)*
 
 ---
 
@@ -97,7 +95,7 @@ Mô hình luận lý chuyển đổi các thực thể ý niệm thành các b�
 
 ## 4. MÔ HÌNH DỮ LIỆU VẬT LÝ & TỪ ĐIỂN DỮ LIỆU (PDM & DATA DICTIONARY)
 
-Dưới đây là từ điển dữ liệu chi tiết của toàn bộ **22 bảng**, định dạng theo chuẩn hệ quản trị CSDL **MySQL 8.0+ / InnoDB Engine**, tương thích hoàn toàn với Migration của **Laravel Framework**.
+Dưới đây là từ điển dữ liệu chi tiết của toàn bộ **21 bảng**, định dạng theo chuẩn hệ quản trị CSDL **MySQL 8.0+ / InnoDB Engine**, được khởi tạo trực tiếp qua file script **`Database(ERD,Schema,...)/database_schema.sql`** (thư mục `database/migrations/` trong mã nguồn chỉ giữ 3 migration mặc định của Laravel là `users`, `cache`, `jobs`).
 
 ---
 
@@ -168,7 +166,7 @@ Thực thể trung tâm lưu thông tin, trạng thái duyệt và định giá 
 | `description` | LONGTEXT | | CÓ | NULL | Bài viết mô tả chi tiết nội dung (HTML/Markdown) |
 | `price` | DECIMAL(12, 2) | | KHÔNG | 0.00 | Giá bán thực tế (0 = Khóa học miễn phí) |
 | `original_price` | DECIMAL(12, 2) | | KHÔNG | 0.00 | Giá gốc trước khuyến mãi (dùng gạch ngang giá) |
-| `thumbnail` | VARCHAR(255) | | CÓ | NULL | Ảnh bìa khóa học |
+| `thumbnail` | VARCHAR(255) | | CÓ | NULL | Ảnh bìa khóa học *(lưu ý: URL ngoài nên ≤ 255 ký tự hoặc upload trực tiếp từ máy)* |
 | `promo_video_url` | VARCHAR(255) | | CÓ | NULL | Video trailer giới thiệu khóa học |
 | `level` | ENUM | | KHÔNG | 'all' | Mức độ: `'all'`, `'beginner'`, `'intermediate'`, `'advanced'` |
 | `status` | ENUM | | KHÔNG | 'draft' | Trạng thái: `'draft'`, `'pending'`, `'published'`, `'rejected'` |
@@ -214,14 +212,14 @@ Tách biệt thông số video nhằm tối ưu hóa bảng `lessons` (quan hệ
 | `created_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày tạo |
 | `updated_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày cập nhật |
 
-#### 8. Bảng `lesson_articles` (Chi tiết bài giảng dạng văn bản)
-Chuyên dùng lưu trữ các bài đọc, hướng dẫn lý thuyết (quan hệ $1 - 1$).
+#### 8. Bảng `lesson_articles` (Nội dung bài giảng đa khối EduMaster Studio & Tài liệu đính kèm)
+Quan hệ $1 - 1$ với bảng `lessons`. Ngoài lưu nội dung bài đọc HTML truyền thống, cột `content` (`LONGTEXT`) được tối ưu hóa để lưu cấu trúc **JSON EduMaster Studio** gồm danh sách 8 loại khối nội dung (Video, Tiêu đề, Văn bản Rich-Text đã lọc XSS, Hình ảnh, Hộp Ghi chú/Mẹo, Mã nguồn, Accordion, Câu hỏi Ôn tập nhanh `quick_check`) và mảng **Tài liệu đính kèm bài học** (`resources`: file PDF/ZIP/Office upload hoặc liên kết ngoài) mà không làm phá vỡ kiến trúc **21 bảng** đã chuẩn hóa.
 
 | Tên cột | Kiểu dữ liệu | Khóa | Cho phép NULL | Mặc định | Ý nghĩa & Quy tắc nghiệp vụ |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `id` | BIGINT UNSIGNED | **PK** | KHÔNG | Auto Increment | Mã bài đọc |
+| `id` | BIGINT UNSIGNED | **PK** | KHÔNG | Auto Increment | Mã nội dung bài giảng |
 | `lesson_id` | BIGINT UNSIGNED | **FK, UQ** | KHÔNG | | Khóa ngoại trỏ `lessons(id)`, ON DELETE CASCADE |
-| `content` | LONGTEXT | | KHÔNG | | Nội dung bài viết kèm mã code, hình ảnh |
+| `content` | LONGTEXT | | KHÔNG | | Nội dung bài viết HTML hoặc JSON cấu trúc đa khối Studio & danh sách tài liệu đính kèm |
 | `created_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày tạo |
 | `updated_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày cập nhật |
 
@@ -293,16 +291,16 @@ Ghi nhận việc học viên đã đăng ký sở hữu một khóa học.
 | `completed_at` | TIMESTAMP | | CÓ | NULL | Thời điểm hoàn thành 100% tất cả bài học |
 | **INDEX** | | **UQ** | | `(user_id, course_id)` | Ràng buộc duy nhất: Một học viên chỉ ghi danh 1 lần |
 
-#### 14. Bảng `lesson_progress` (Theo dõi tiến độ học tuần tự)
-Hạt nhân điều khiển luồng học tuần tự và tính năng Resume Playback.
+#### 14. Bảng `lesson_progress` (Theo dõi tiến độ hoàn thành bài học)
+Lưu trạng thái đánh dấu hoàn thành từng bài học của học viên để tính `%` tiến độ khóa học và xét cấp chứng chỉ tự động khi đạt 100%.
 
 | Tên cột | Kiểu dữ liệu | Khóa | Cho phép NULL | Mặc định | Ý nghĩa & Quy tắc nghiệp vụ |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `id` | BIGINT UNSIGNED | **PK** | KHÔNG | Auto Increment | Mã tiến độ |
 | `user_id` | BIGINT UNSIGNED | **FK** | KHÔNG | | Khóa ngoại trỏ `users(id)` |
 | `lesson_id` | BIGINT UNSIGNED | **FK** | KHÔNG | | Khóa ngoại trỏ `lessons(id)`, ON DELETE CASCADE |
-| `is_completed` | BOOLEAN | | KHÔNG | FALSE | Cờ hoàn thành bài (kích hoạt mở khóa bài kế tiếp) |
-| `last_watch_second`| INT UNSIGNED | | KHÔNG | 0 | Giây video dừng xem lần cuối (để phát tiếp) |
+| `is_completed` | BOOLEAN | | KHÔNG | FALSE | Cờ hoàn thành bài (học viên chủ động tích chọn hoặc tự động bật khi Đạt Quiz) |
+| `last_watch_second`| INT UNSIGNED | | KHÔNG | 0 | Cột dự phòng cho tính năng phát tiếp video (Resume Playback — Mục 5.3) |
 | `updated_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Thời điểm cập nhật tiến độ |
 | **INDEX** | | **UQ** | | `(user_id, lesson_id)` | Chỉ tồn tại 1 bản ghi tiến độ cho mỗi cặp User - Bài |
 
@@ -361,7 +359,7 @@ Lưu trữ phiên thanh toán của học viên.
 | `total_amount` | DECIMAL(12, 2) | | KHÔNG | 0.00 | Tổng tiền nguyên giá trước khi giảm |
 | `discount_amount`| DECIMAL(12, 2) | | KHÔNG | 0.00 | Số tiền được khấu trừ từ coupon |
 | `final_amount` | DECIMAL(12, 2) | | KHÔNG | 0.00 | Số tiền thực thu học viên phải trả |
-| `payment_method` | ENUM | | KHÔNG | 'vnpay' | Phương thức: `'vnpay'`, `'momo'`, `'free'` |
+| `payment_method` | ENUM | | KHÔNG | 'vnpay' | Phương thức: `'vnpay'`, `'free'` |
 | `payment_status` | ENUM | | KHÔNG | 'pending' | Trạng thái: `'pending'`, `'completed'`, `'failed'`, `'refunded'` |
 | `transaction_id` | VARCHAR(100) | | CÓ | NULL | Mã tham chiếu giao dịch từ VNPAY/Ngân hàng |
 | `created_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày khởi tạo đơn |
@@ -393,7 +391,7 @@ Quy trình đối soát tài chính giữa Giảng viên và Quản trị viên 
 
 ---
 
-### PHÂN HỆ 6: TƯƠNG TÁC & CỘNG ĐỒNG
+### PHÂN HỆ 6: ĐÁNH GIÁ & PHẢN HỒI KHÓA HỌC
 
 #### 21. Bảng `course_reviews` (Đánh giá chất lượng khóa học)
 Phản hồi số sao và nhận xét từ những học viên đã tham gia học.
@@ -409,24 +407,13 @@ Phản hồi số sao và nhận xét từ những học viên đã tham gia h�
 | `created_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày đăng đánh giá |
 | **INDEX** | | **UQ** | | `(user_id, course_id)` | Mỗi học viên chỉ được đánh giá 1 lần duy nhất |
 
-#### 22. Bảng `lesson_comments` (Thảo luận & Hỏi đáp đa tầng Q&A)
-Cấu trúc cây đệ quy phục vụ tính năng trao đổi ngay dưới bài giảng video.
-
-| Tên cột | Kiểu dữ liệu | Khóa | Cho phép NULL | Mặc định | Ý nghĩa & Quy tắc nghiệp vụ |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| `id` | BIGINT UNSIGNED | **PK** | KHÔNG | Auto Increment | Mã bình luận |
-| `lesson_id` | BIGINT UNSIGNED | **FK** | KHÔNG | | Khóa ngoại trỏ `lessons(id)`, ON DELETE CASCADE |
-| `user_id` | BIGINT UNSIGNED | **FK** | KHÔNG | | Khóa ngoại trỏ `users(id)` người gửi |
-| `parent_id` | BIGINT UNSIGNED | **FK** | CÓ | NULL | **Khóa ngoại tự trỏ `lesson_comments(id)`** (Nested) |
-| `content` | TEXT | | KHÔNG | | Nội dung thảo luận (hỗ trợ chèn markdown/code) |
-| `created_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày đăng thảo luận |
-| `updated_at` | TIMESTAMP | | CÓ | CURRENT_TIMESTAMP | Ngày sửa đổi |
+> **Lưu ý về tính năng Thảo luận / Hỏi đáp (`lesson_comments`):** Theo định hướng tinh gọn phạm vi LVTN, bảng `lesson_comments` đã được loại bỏ khỏi thiết kế chính thức **21 bảng** của phiên bản này và đưa vào phần **Hướng phát triển tương lai** tại Chương 5 (Mục 5.3).
 
 ---
 
 ## 5. SƠ ĐỒ THỰC THỂ QUAN HỆ (ERD - MERMAID)
 
-Đoạn mã Mermaid dưới đây biểu diễn **đầy đủ 22 bảng thực thể và tất cả các mối quan hệ liên kết**:
+Đoạn mã Mermaid dưới đây biểu diễn **đầy đủ 21 bảng thực thể và tất cả các mối quan hệ liên kết**:
 
 ```mermaid
 erDiagram
@@ -440,7 +427,6 @@ erDiagram
     users ||--o{ quiz_submissions : "1-to-N: nộp_bài_thi"
     users ||--o{ instructor_payouts : "1-to-N: rút_tiền"
     users ||--o{ course_reviews : "1-to-N: viết_đánh_giá"
-    users ||--o{ lesson_comments : "1-to-N: bình_luận"
 
     coupons ||--o{ orders : "1-to-N: áp_dụng"
 
@@ -467,8 +453,6 @@ erDiagram
 
     lessons ||--o{ lesson_progress : "1-to-N: theo_dõi"
     lessons ||--o{ lesson_notes : "1-to-N: có_ghi_chú"
-    lessons ||--o{ lesson_comments : "1-to-N: có_thảo_luận"
-    lesson_comments ||--o{ lesson_comments : "1-to-N: trả_lời_lồng_nhau"
 ```
 
 ---
@@ -479,6 +463,6 @@ erDiagram
 1. **Vẽ sơ đồ CDM / LDM:** Sử dụng công cụ **PowerDesigner**, **Visual Paradigm** hoặc trang web trực quan **Draw.io**.
 2. **Vẽ sơ đồ PDM / ERD tự động:** 
    * Bạn có thể sử dụng [dbdiagram.io](https://dbdiagram.io) hoặc import file SQL đi kèm tài liệu này vào công cụ **MySQL Workbench** $\rightarrow$ Chọn chức năng `Database` $\rightarrow$ `Reverse Engineer` để xuất ra hình ảnh ERD chuẩn quốc tế chỉ trong 10 giây.
-3. **Triển khai vào Laravel Migration:**
-   * Mỗi bảng tương ứng với 1 file trong thư mục `database/migrations/` của Laravel.
-   * Chạy lệnh `php artisan migrate` để tự động khởi tạo toàn bộ cấu trúc bảng và khóa ngoại.
+3. **Triển khai vào Cơ sở dữ liệu MySQL:**
+   * Nạp trực tiếp file **`Database(ERD,Schema,...)/database_schema.sql`** vào MySQL (`lms_lvnt`) để khởi tạo đầy đủ **21 bảng** và ràng buộc khóa ngoại InnoDB.
+   * Sau đó chạy `php artisan db:seed` (nếu cần nạp lại dữ liệu mẫu).

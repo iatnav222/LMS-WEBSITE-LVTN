@@ -1,0 +1,147 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram id="diagram_overall" name="Overall Use Case Diagram">
+    <mxGraphModel dx="3184" dy="1252" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_boundary" value="HỆ THỐNG HỌC TRỰC TUYẾN LMS" style="shape=swimlane;whiteSpace=wrap;html=1;startSize=40;horizontal=1;fontStyle=1;fontSize=15;" parent="1" vertex="1">
+          <mxGeometry x="220" y="10" width="610" height="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_nv_1" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Đăng ký tài khoản&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="370" y="170" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_6" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Theo dõi học viên và phản hồi đánh giá&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="880" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_5" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Quản lý ví doanh thu và yêu cầu rút tiền&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="970" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-3" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;237&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Khám phá và xem thử khóa học&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="360" y="290" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-4" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;238&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Xác thực chứng chỉ công khai&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="360" y="400" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_4" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Đối soát tài chính, duyệt rút tiền và thống kê&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="950" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_3" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Quản trị tài khoản người dùng&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="860" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_2" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Quản lý danh mục và mã giảm giá&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="770" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ad_1" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Kiểm duyệt và xuất bản khóa học&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="350" y="600" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_3" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;246&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý khóa học và soạn giáo trình&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="790" width="212" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_2" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;245&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý hồ sơ giảng viên&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="590" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_btc_1" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;239&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Đăng nhập và đăng xuất&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="680" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_5" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Nhận chứng chỉ và đánh giá khóa học&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="510" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_4" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Làm bài kiểm tra trắc nghiệm&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="50" y="420" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_3" value="&lt;span style=&quot;font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;Học tập trực tuyến và quản lý ghi chú&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="240" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_2" value="&lt;br&gt;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;241&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý giỏ hàng và thanh toán&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="80" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kh_1" value="&amp;nbsp;&lt;div&gt;&lt;table data-line=&quot;234&quot; class=&quot;code-line&quot; dir=&quot;auto&quot; style=&quot;border-collapse: collapse; margin-bottom: 0.7em; font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe WPC&amp;quot;, &amp;quot;Segoe UI&amp;quot;, system-ui, Ubuntu, &amp;quot;Droid Sans&amp;quot;, sans-serif; font-weight: 400;&quot;&gt;&lt;tbody data-line=&quot;236&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;tr data-line=&quot;240&quot; class=&quot;code-line&quot; dir=&quot;auto&quot;&gt;&lt;td style=&quot;padding: 5px 10px; border-top: 1px solid rgba(0, 0, 0, 0.18); border-right-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.18); border-left-color: rgba(0, 0, 0, 0.18);&quot;&gt;Quản lý hồ sơ và lịch sử đơn hàng&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;align=center;" parent="sys_boundary" vertex="1">
+          <mxGeometry x="60" y="160" width="212" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-20" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="uc_btc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-26" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_khachhang" target="uc_kh_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-27" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="uc_kh_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-28" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="uc_kh_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-30" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="uc_kh_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-31" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="uc_kh_5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-33" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="XAiEl_1GBLLHCO-BItFU-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-34" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_khachhang" target="XAiEl_1GBLLHCO-BItFU-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act_khachhang" value="Học viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" parent="1" vertex="1">
+          <mxGeometry x="-40" y="300" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-15" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_bantochuc" target="uc_ad_5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-16" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_bantochuc" target="uc_ad_6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-17" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_bantochuc" target="uc_btc_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-18" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_bantochuc" target="uc_btc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-19" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_bantochuc" target="uc_btc_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act_bantochuc" value="Giảng viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" parent="1" vertex="1">
+          <mxGeometry x="-45" y="740" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-11" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;startSize=10;endSize=10;strokeWidth=1;fontSize=13;align=center;" edge="1" parent="1" source="act_nhanvien" target="XAiEl_1GBLLHCO-BItFU-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-12" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_nhanvien" target="XAiEl_1GBLLHCO-BItFU-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-13" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_nhanvien" target="uc_nv_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act_nhanvien" value="Khách vãng lai" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" parent="1" vertex="1">
+          <mxGeometry x="950" y="420" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-21" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_admin" target="uc_btc_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-22" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_admin" target="uc_ad_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-23" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_admin" target="uc_ad_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-24" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_admin" target="uc_ad_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-25" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="act_admin" target="uc_ad_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="Quản trị viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" parent="1" vertex="1">
+          <mxGeometry x="960" y="770" width="45" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-14" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;labelBackgroundColor=default;startSize=10;endArrow=none;endFill=0;endSize=10;" edge="1" parent="1" source="XAiEl_1GBLLHCO-BItFU-1" target="uc_kh_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XAiEl_1GBLLHCO-BItFU-1" value="Cổng thanh toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="930" y="130" width="45" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

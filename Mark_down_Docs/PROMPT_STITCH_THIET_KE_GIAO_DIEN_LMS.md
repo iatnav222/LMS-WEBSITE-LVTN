@@ -218,8 +218,7 @@
     - Thẻ khóa học tóm tắt: Thumbnail nhỏ (100x60px), Tiêu đề khóa học, Tên tác giả, Giá gốc và Giá bán.
   * Mục 2: Chọn phương thức thanh toán (`orders.payment_method`):
     - Option 1 (Selected): Card radio chọn "Cổng thanh toán VNPAY (Quét mã VNPAY-QR / Thẻ ATM / Internet Banking)" kèm logo VNPAY chuẩn.
-    - Option 2: Card radio chọn "Ví điện tử MoMo" kèm logo MoMo.
-- Cột phải: Tóm tắt đơn hàng & Áp mã giảm giá (`orders`, `coupons`):
+    - Cột phải: Tóm tắt đơn hàng & Áp mã giảm giá (`orders`, `coupons`):
   * Card tóm tắt chi phí (Sticky Card):
     - Dòng "Giá gốc": "1,499,000 đ" (`orders.total_amount`).
     - Ô nhập mã giảm giá (`coupons.code`): Input text "Nhập mã khuyến mãi" + Nút "Áp dụng" màu tím.
@@ -1017,7 +1016,7 @@
 [LAYER 3: DETAILED COMPONENT BREAKDOWN (MAP TO DB)]
 - Filter Toolbar:
   * Ô tìm kiếm: Nhập Mã đơn (`order_code`) hoặc Mã tham chiếu ngân hàng (`transaction_id`).
-  * Dropdown lọc theo Cổng thanh toán (`payment_method`: Tất cả, VNPAY, MoMo, Miễn phí).
+  * Dropdown lọc theo Cổng thanh toán (`payment_method`: Tất cả, VNPAY, Miễn phí).
   * Dropdown lọc theo Trạng thái (`payment_status`: Thành công, Chờ xử lý, Thất bại, Hoàn tiền).
   * Bộ chọn khoảng ngày giao dịch.
 - Bảng Dữ liệu Đơn hàng (`orders`, `order_items`, `coupons`, `users`):

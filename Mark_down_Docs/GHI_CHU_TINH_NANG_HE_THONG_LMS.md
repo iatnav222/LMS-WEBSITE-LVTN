@@ -38,7 +38,7 @@
 
     - Nhập mã giảm giá (Coupon Code) và thấy giá giảm trực tiếp.
 
-    - Thanh toán trực tuyến qua cổng thanh toán nội địa (VNPAY / MoMo).
+    - Thanh toán trực tuyến qua cổng thanh toán nội địa (VNPAY).
 
     - Nhận email hóa đơn điện tử tự động ngay sau khi giao dịch thành công.
 
@@ -380,7 +380,7 @@
 
     - Lọc theo trạng thái: Chờ thanh toán (`pending`), Thành công (`completed`), Thất bại/Đã hủy (`failed/cancelled`).
 
-    - Tra cứu mã giao dịch đối soát từ cổng thanh toán (Transaction ID từ VNPAY / MoMo).
+    - Tra cứu mã giao dịch đối soát từ cổng thanh toán (Transaction ID từ VNPAY).
 
     
 
@@ -483,7 +483,7 @@
 *Đây là nhóm tính năng tạo "độ uy tín" rất cao trong báo cáo khóa luận:*
 - **Cài đặt chung Website:** Cấu hình Logo, Favicon, Tên sàn, Thông tin liên hệ, Banner quảng cáo trang chủ.
 
-- **Cấu hình Cổng thanh toán (Payment Gateway Settings):** Bật/tắt VNPAY, MoMo, nhập API Secret Key trực tiếp trên giao diện Admin thay vì sửa file `.env`.
+- **Cấu hình Cổng thanh toán (Payment Gateway Settings):** Bật/tắt VNPAY, nhập API Secret Key trực tiếp trên giao diện Admin thay vì sửa file `.env`.
 
 - **Cấu hình Mail Hệ thống (SMTP):** Thiết lập mẫu email thông báo tự động (Email kích hoạt tài khoản, Email biên lai thanh toán, Email duyệt khóa học).
 

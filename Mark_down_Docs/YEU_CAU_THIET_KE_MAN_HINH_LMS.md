@@ -123,7 +123,7 @@
   * Bố cục 2 cột (60% - 40%):
   * Cột trái (Order Review & Payment Method):
     * Danh sách khóa học thanh toán: Thumbnail nhỏ, tên khóa học, giá tiền.
-    * Phương thức thanh toán (Radio options có logo): Cổng VNPAY (Quét QR / ATM nội địa), Ví MoMo.
+    * Phương thức thanh toán (có logo): Cổng VNPAY (Quét QR / ATM nội địa).
   * Cột phải (Order Summary Card):
     * Tạm tính gốc (`total_amount`).
     * Khung nhập mã giảm giá (`coupons.code`) + nút "Áp dụng".
@@ -172,28 +172,21 @@
 ### SCR-STU-07: Phòng học / Trình phát Bài giảng (Core Learning Player)
 > **MÀN HÌNH ĐINH CỦA ĐỒ ÁN - ĐƯỢC CHẤM ĐIỂM CAO NHẤT**
 * **Vai trò:** Học viên đã ghi danh (`enrollments`).
-* **Mục tiêu nghiệp vụ:** Trải nghiệm xem video học tập, tự động lưu vị trí, học tuần tự, ghi chú timestamp và hỏi đáp (`F4.2`, `F4.3`, `F4.4`, `F4.7`).
-* **Ánh xạ CSDL:** `lessons`, `chapters`, `lesson_videos`, `lesson_articles`, `lesson_progress`, `lesson_notes`, `lesson_comments`.
+* **Mục tiêu nghiệp vụ:** Trải nghiệm học bài giảng đa khối (Video, Rich-Text, Mã nguồn, Ôn tập nhanh, Tài liệu tải về), chủ động tích hoàn thành bài học, ghi chú tự động bắt mốc thời gian và đánh giá khóa học (`F4.2`, `F4.3`, `F4.4`, `F4.7`). *(Chức năng Hỏi đáp Q&A `lesson_comments` được chuyển sang Hướng phát triển tương lai Mục 5.3).*
+* **Ánh xạ CSDL:** `lessons`, `chapters`, `lesson_videos`, `lesson_articles`, `lesson_progress`, `lesson_notes`, `course_reviews`, `certificates`.
 * **Bố cục & Thành phần cốt lõi:**
   * Giao diện Full-screen Theater Mode nền tối (`#0B0F19`):
   * Cột trái (Workspace - 75%):
-    * Khung Video Player HTML5: Thanh điều khiển tiến độ phát, nút Play/Pause, thời lượng, nút chỉnh tốc độ phát ($0.75x - 2x$), nút toàn màn hình.
-    * Bên dưới Video: Tiêu đề bài học, nút "Bài trước", nút "Bài tiếp theo" (bị vô hiệu hóa nếu chưa đủ điều kiện tuần tự).
-    * Khu vực Tab tương tác đa chức năng:
-      * **Tab 1: Tổng quan & Bài đọc:** Nội dung lý thuyết văn bản (`lesson_articles`) nếu bài giảng là dạng đọc.
-      * **Tab 2: Ghi chú (Timestamp Notes):** Nút "Thêm ghi chú tại 02:45". Danh sách các ghi chú đã lưu (`timestamp_second`, nội dung). Bấm vào ghi chú thì video lập tức tua đến giây tương ứng.
-      * **Tab 3: Hỏi đáp (Q&A):** Form nhập câu hỏi (hỗ trợ markdown/code). Cây bình luận đa tầng lồng nhau (`lesson_comments.parent_id`), nút Trả lời dưới từng bình luận.
+    * **Khung bài giảng đa khối EduMaster Studio:** Phát Video YouTube / MP4 chuẩn 16:9, hiển thị văn bản Rich-Text đã lọc XSS, Hình ảnh, Hộp Ghi chú/Mẹo, Mã nguồn, Accordion, khối **Ôn tập nhanh** tương tác tức thì và thẻ **Tài liệu đính kèm bài học** tải về.
+    * **Thanh hành động dưới bài học:** Nút **`+ Thêm ghi chú tại MM:SS`** (tự động dừng video & bắt đúng giây hiện tại), nút **`Đánh dấu hoàn thành`** (lưu `lesson_progress.is_completed`, đạt 100% tự cấp Chứng chỉ) và nút `Bài tiếp theo`.
+    * **4 Tab tương tác gọn gàng:**
+      * **Tab 1: Tổng quan:** Tóm tắt khóa học & thông tin giảng viên.
+      * **Tab 2: Tài liệu (`N`):** Danh sách file PDF/ZIP/Office và link ngoài đính kèm.
+      * **Tab 3: Ghi chú cá nhân (`lesson_notes`):** Lưu & xóa qua AJAX không tải lại video; click vào mốc `▶ MM:SS` tự động tua video về đúng giây đó (hỗ trợ YouTube IFrame API & HTML5 Video).
+      * **Tab 4: Đánh giá khóa học (`course_reviews`):** Đánh giá 1–5 sao, viết nhận xét và xem phản hồi của giảng viên.
   * Cột phải (Sidebar Giáo trình - 25%):
-    * Header: Tiến độ khóa học (% hoàn thành).
-    * Danh sách Accordion các Chương: Liệt kê các bài học.
-    * Trạng thái bài học:
-      * Icon Tích xanh lá: Đã hoàn thành (`is_completed = TRUE`).
-      * Icon Đang phát (màu tím Indigo): Bài học đang mở xem.
-      * Icon Ổ khóa xám: Chưa được mở (phải học xong bài trước mới mở khóa).
-* **Trạng thái yêu cầu:**
-  * Video Playing State: Đang phát video và định kỳ lưu `last_watch_second`.
-  * Article Lesson State: Hiển thị bài đọc thay cho khung video.
-  * Completed Lesson Trigger: Đạt $\ge 80\%$ thời lượng $\rightarrow$ Tự động tích xanh và mở khóa bài tiếp theo.
+    * Header: Thanh tiến độ `%` và số bài đã hoàn thành.
+    * Danh sách Accordion các Chương & Bài học kèm trạng thái: Tích xanh lá (đã hoàn thành) / Đang học (viền Indigo) / Chưa học.
 
 ---
 
@@ -236,18 +229,15 @@
 ---
 
 ### SCR-STU-10: Hồ sơ Cá nhân & Lịch sử Đơn hàng (Profile & Orders)
-* **Vai trò:** Học viên.
-* **Mục tiêu nghiệp vụ:** Cập nhật thông tin cá nhân, đổi mật khẩu và tra cứu lịch sử hóa đơn đơn hàng (`F1.3`, `F1.4`, `F2.7`).
-* **Ánh xạ CSDL:** `users`, `orders`, `order_items`, `instructor_profiles`.
+* **Vai trò:** Học viên *(Actor độc lập hoàn toàn với Giảng viên — không có nút chuyển đổi vai trò tại đây)*.
+* **Mục tiêu nghiệp vụ:** Cập nhật thông tin cá nhân, đổi mật khẩu, xem chứng chỉ đã đạt và tra cứu lịch sử hóa đơn (`F1.3`, `F2.7`, `F4.6`).
+* **Ánh xạ CSDL:** `users`, `orders`, `order_items`, `certificates`.
 * **Bố cục & Thành phần cốt lõi:**
   * Bố cục 2 cột (Sidebar menu cá nhân + Nội dung tab):
-  * Tab 1: Thông tin cá nhân:
-    * Form cập nhật Họ tên, tải lên Avatar, đổi mật khẩu (yêu cầu mật khẩu cũ).
-    * Nút banner nổi bật: "Đăng ký trở thành Giảng viên" (chuyển hướng sang modal nộp đơn `F1.4`).
-  * Tab 2: Lịch sử đơn hàng:
-    * Bảng danh sách giao dịch: Mã đơn (`order_code`), Ngày mua, Tên khóa học, Phương thức (VNPAY/MoMo), Số tiền thanh toán (`final_amount`), Trạng thái (`completed`/`refunded`).
-    * Nút xem biên lai thanh toán chi tiết.
-* **Trạng thái yêu cầu:** Default Profile / Order History Table.
+  * Tab 1: Thông tin cá nhân & Đổi mật khẩu: Cập nhật Họ tên, tải ảnh đại diện Avatar, đổi mật khẩu (xác minh mật khẩu cũ).
+  * Tab 2: Lịch sử đơn hàng: Mã đơn (`order_code`), Ngày mua, Tên khóa học, Mã giảm giá, Phương thức (VNPAY / Miễn phí), Số tiền thanh toán (`final_amount`), Trạng thái.
+  * Tab 3: Chứng chỉ đã đạt: Danh sách chứng chỉ `CERT-...` kèm nút mở xem/in PDF.
+* **Trạng thái yêu cầu:** Default Profile / Order History Table / Certificates List.
 
 ---
 
@@ -290,26 +280,19 @@
 
 ---
 
-### SCR-INS-03: Trình soạn thảo Giáo trình (Curriculum Builder)
-> **MÀN HÌNH ĐINH CỦA GIẢNG VIÊN - THỂ HIỆN TRÌNH ĐỘ XỬ LÝ CẤU TRÚC PHỨC TẠP**
+### SCR-INS-03: Trình soạn thảo Giáo trình Đa khối (EduMaster Lesson Studio)
+> **MÀN HÌNH ĐINH CỦA GIẢNG VIÊN - THỂ HIỆN TRÌNH ĐỘ BIÊN SOẠN ĐA PHƯƠNG TIỆN**
 * **Vai trò:** Giảng viên.
-* **Mục tiêu nghiệp vụ:** Xây dựng cây phân cấp Chương - Bài học, đăng tải video và tài liệu học tập (`F3.2`, `F3.3`, `F3.5`).
-* **Ánh xạ CSDL:** `chapters`, `lessons`, `lesson_videos`, `lesson_articles`, `quizzes`.
-* **Bố cục & Thành phần cốt lõi:**
-  * Top Bar: Nút "+ Thêm chương học mới", Nút "Gửi yêu cầu phê duyệt khóa học" (Submit for Review).
-  * Vùng danh sách Chương Accordion (Kéo thả sắp xếp thứ tự `order`):
-    * Tiêu đề Chương (Cho phép sửa tên nhanh inline).
-    * Bên trong Chương là danh sách các Bài học (`lessons`):
-      * Thẻ bài học: Icon loại bài (Video/Bài đọc/Quiz), Tiêu đề bài học, Thời lượng, Badge "Học thử" (Toggle switch `is_free_preview`).
-      * Khối thêm bài học mới:
-        * Chọn tab **Video:** Ô tải file video lên hoặc nhập link Cloud, tự động hiển thị thời lượng `duration_seconds`.
-        * Chọn tab **Bài đọc:** Mở khung soạn thảo nội dung văn bản `lesson_articles`.
-        * Chọn tab **Bài thi Quiz:** Nút liên kết mở trình tạo câu hỏi trắc nghiệm `SCR-INS-04`.
-      * Nút thao tác: Sửa, Xóa bài học.
-* **Trạng thái yêu cầu:**
-  * Empty Chapter State: Chương chưa có bài học.
-  * Full Curriculum State: Có nhiều chương và bài học hoàn chỉnh.
-  * Pending Lock State: Khi khóa học đang ở trạng thái `pending` chờ Admin duyệt, toàn bộ nút sửa/xóa bị khóa (Read-only).
+* **Mục tiêu nghiệp vụ:** Xây dựng cây Chương–Bài học, soạn bài giảng đa khối (Rich-Text, Video, Hình ảnh, Mã nguồn, Ghi chú/Mẹo, Accordion, Ôn tập nhanh), đính kèm tài liệu tải về, soạn Đề thi Quiz chính thức, xem trước phòng học và gửi duyệt (`F3.2`, `F3.3`, `F3.4`, `F3.5`).
+* **Ánh xạ CSDL:** `chapters`, `lessons`, `lesson_videos`, `lesson_articles` *(JSON đa khối + tài liệu)*, `quizzes`, `quiz_questions`, `quiz_answers`.
+* **Bố cục 2 cột tinh gọn theo phong cách EduMaster:**
+  * Top Bar: Trạng thái Auto-save, nút **`Lưu bài học`**, nút **`Xem thử như Học viên`** (mở Phòng học nền tối Dark Mode), nút **`Gửi duyệt`**.
+  * **Cột trái (Cấu trúc Giáo trình):** Quản lý Chương (đổi tên inline, xóa, `+ Chương`) và danh sách Bài học (hiển thị số khối, số tài liệu đính kèm `📎`, badge `Học thử`), kèm 2 nút tách biệt **`+ Bài giảng`** và **`+ Đề thi Quiz`**.
+  * **Cột phải (Không gian soạn thảo tập trung):**
+    * Thẻ cấu hình bài học nằm ngang (Tiêu đề, Thời lượng phút, Toggle Học thử Free).
+    * *Chế độ Bài giảng đa khối:* Thẻ nội dung cho 8 loại khối (nổi bật: **Trình soạn Rich-Text WYSIWYG** bôi đậm/nghiêng/gạch chân/danh sách/trích dẫn/code/link có lọc XSS, Upload hình ảnh thật, Câu hỏi **Ôn tập nhanh**) + thẻ **Tài liệu đính kèm bài học** (upload PDF/ZIP/Office thật & dán link ngoài).
+    * *Chế độ Đề thi Quiz:* Chỉnh trực tiếp quy chế điểm đạt %, thời gian và ngân hàng câu hỏi 4 đáp án đồng bộ 4 bảng `quizzes*`.
+* **Trạng thái yêu cầu:** Empty State / Full Studio State / Pending Read-only Lock State (`403` khi khóa đang `pending`).
 
 ---
 
@@ -331,20 +314,14 @@
 
 ---
 
-### SCR-INS-05: Quản lý Hỏi đáp & Đánh giá (Q&A & Review Management)
-* **Vai trò:** Giảng viên.
-* **Mục tiêu nghiệp vụ:** Tương tác, hỗ trợ học viên giải đáp thắc mắc và phản hồi nhận xét khóa học (`F4.7`, `F4.8`).
-* **Ánh xạ CSDL:** `lesson_comments`, `course_reviews`, `lessons`, `courses`.
+### SCR-INS-05: Quản lý Đánh giá từ Học viên (Review Management)
+* **Vai trò:** Giảng viên *(Không có Hỏi đáp Q&A — Q&A thuộc Hướng phát triển tương lai Mục 5.3)*.
+* **Mục tiêu nghiệp vụ:** Theo dõi đánh giá sao (1–5 sao) và viết phản hồi công khai tới học viên (`F4.7`).
+* **Ánh xạ CSDL:** `course_reviews`, `courses`, `users`.
 * **Bố cục & Thành phần cốt lõi:**
-  * Chuyển đổi 2 tab chính:
-  * **Tab 1: Quản lý Hỏi đáp (Q&A):**
-    * Bộ lọc câu hỏi: Tất cả, Chưa trả lời, Đã trả lời.
-    * Danh sách thẻ câu hỏi: Tên học viên, Tên bài học liên quan, Thời gian, Nội dung câu hỏi.
-    * Khung nhập phản hồi của giảng viên (gửi câu trả lời lồng nhau qua `parent_id`).
-  * **Tab 2: Đánh giá khóa học (Reviews):**
-    * Danh sách đánh giá từ học viên: Số sao rating, Tên khóa học, Nội dung nhận xét.
-    * Khung phản hồi công khai của giảng viên (`instructor_reply`).
-* **Trạng thái yêu cầu:** Default with comments / Empty Q&A State.
+  * Bộ lọc theo Khóa học, Số sao và Trạng thái phản hồi (Tất cả / Chưa phản hồi).
+  * Danh sách thẻ đánh giá hiển thị Avatar học viên, số sao, nhận xét và khung nhập/sửa phản hồi công khai (`instructor_reply`).
+* **Trạng thái yêu cầu:** Default with reviews / Empty Review State.
 
 ---
 
@@ -446,7 +423,7 @@
 * **Bố cục & Thành phần cốt lõi:**
   * Bộ lọc tìm kiếm: Tìm theo Mã đơn (`order_code`), Mã tham chiếu VNPAY (`transaction_id`), Tên học viên, Lọc theo trạng thái thanh toán.
   * Bảng danh sách Đơn hàng toàn sàn:
-    * Cột: Mã đơn hàng, Tên học viên & Email, Khóa học mua, Tổng tiền gốc, Mã coupon đã dùng (`coupons.code`), Số tiền thực thu (`final_amount`), Cổng thanh toán (VNPAY/MoMo), Trạng thái (`completed`, `pending`, `failed`, `refunded`), Ngày giao dịch.
+    * Cột: Mã đơn hàng, Tên học viên & Email, Khóa học mua, Tổng tiền gốc, Mã coupon đã dùng (`coupons.code`), Số tiền thực thu (`final_amount`), Cổng thanh toán (VNPAY / Miễn phí), Trạng thái (`completed`, `pending`, `failed`, `refunded`), Ngày giao dịch.
     * Thao tác: Bấm xem chi tiết đơn hàng (Modal Audit Trail).
 * **Trạng thái yêu cầu:** Bảng dữ liệu có phân trang và bộ lọc chính xác.
 
@@ -492,16 +469,17 @@ Bảng ma trận này xác nhận **sự đồng bộ tuyệt đối giữa Giao
 | 4 | `SCR-STU-04` | Giỏ hàng & Thanh toán | Student | F2.4, F2.5 | `orders`, `order_items`, `coupons` |
 | 5 | `SCR-STU-05` | Kết quả thanh toán | Student | F2.6 | `orders`, `enrollments` |
 | 6 | `SCR-STU-06` | Khóa học của tôi | Student | F4.1 | `enrollments`, `courses`, `lesson_progress` |
-| 7 | `SCR-STU-07` | Phòng học bài giảng Player | Student | F4.2, F4.3, F4.4, F4.7 | `lessons`, `chapters`, `lesson_videos`, `lesson_progress`, `lesson_notes`, `lesson_comments` |
+| 7 | `SCR-STU-07` | Phòng học bài giảng Player | Student | F4.2, F4.3, F4.4, F4.7 | `lessons`, `chapters`, `lesson_videos`, `lesson_articles`, `lesson_progress`, `lesson_notes`, `course_reviews` |
 | 8 | `SCR-STU-08` | Làm bài trắc nghiệm Quiz | Student | F4.5 | `quizzes`, `quiz_questions`, `quiz_answers`, `quiz_submissions` |
 | 9 | `SCR-STU-09` | Chứng chỉ & Tra cứu QR | Public | F4.6 | `certificates`, `courses`, `users` |
-| 10 | `SCR-STU-10` | Hồ sơ cá nhân & Đơn hàng | Student | F1.3, F1.4, F2.7 | `users`, `orders`, `order_items` |
-| 11 | `SCR-INS-01` | Dashboard Giảng viên | Instructor | F5.1, F5.3 | `courses`, `enrollments`, `instructor_profiles` |
+| 10 | `SCR-STU-10` | Hồ sơ cá nhân & Đơn hàng | Student | F1.3, F2.7 | `users`, `orders`, `order_items`, `certificates` |
+| 11 | `SCR-INS-01` | Dashboard & Tiến độ Học viên | Instructor | F5.1, F5.3 | `courses`, `enrollments`, `instructor_profiles`, `lesson_progress` |
 | 12 | `SCR-INS-02` | Thông tin & Giá khóa học | Instructor | F3.1 | `courses`, `categories` |
-| 13 | `SCR-INS-03` | Trình soạn thảo Giáo trình | Instructor | F3.2, F3.3, F3.5 | `chapters`, `lessons`, `lesson_videos`, `lesson_articles` |
+| 13 | `SCR-INS-03` | EduMaster Lesson Studio | Instructor | F3.2, F3.3, F3.4, F3.5 | `chapters`, `lessons`, `lesson_videos`, `lesson_articles`, `quizzes` |
 | 14 | `SCR-INS-04` | Trình tạo Đề thi Quiz | Instructor | F3.4 | `quizzes`, `quiz_questions`, `quiz_answers` |
-| 15 | `SCR-INS-05` | Quản lý Hỏi đáp & Đánh giá | Instructor | F4.7, F4.8 | `lesson_comments`, `course_reviews` |
+| 15 | `SCR-INS-05` | Quản lý Đánh giá sao | Instructor | F4.7 | `course_reviews`, `courses`, `users` |
 | 16 | `SCR-INS-06` | Ví Doanh thu & Rút tiền | Instructor | F5.1 | `instructor_profiles`, `instructor_payouts` |
+| 17 | `SCR-INS-07` | Hồ sơ & Cài đặt Giảng viên | Instructor | F1.5 | `users`, `instructor_profiles` |
 | 17 | `SCR-ADM-01` | Dashboard Tổng quan Sàn | Admin | F5.4 | `orders`, `order_items`, `users`, `courses` |
 | 18 | `SCR-ADM-02` | Kiểm duyệt Khóa học | Admin | F3.6 | `courses`, `chapters`, `lessons`, `lesson_videos` |
 | 19 | `SCR-ADM-03` | Quản lý Cây Danh mục | Admin | F2.3 | `categories` |

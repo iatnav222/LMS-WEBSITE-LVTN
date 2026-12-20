@@ -1,7 +1,8 @@
-# TÀI LIỆU ĐẶC TẢ YÊU CẦU TÍNH NĂNG HỆ THỐNG LMS (MINI-UDEMY)
+# TÀI LIỆU ĐẶC TẢ YÊU CẦU TÍNH NĂNG HỆ THỐNG LMS (EDUMASTER LMS)
 **Đề tài:** Xây dựng Website Quản lý Học tập Trực tuyến (Learning Management System)  
-**Công nghệ:** Laravel Framework (PHP) & MySQL  
-**Phạm vi:** Tài liệu cơ sở (Single Source of Truth - SSOT) phục vụ xây dựng Sơ đồ BFD, Đặc tả Use Case chi tiết, Sơ đồ Hoạt động (Activity Diagram), Sơ đồ Tuần tự (Sequence Diagram), Yêu cầu Phi chức năng và hiện thực hóa trên Cơ sở dữ liệu 22 bảng đã chuẩn hóa.
+**Công nghệ:** Laravel 12 (PHP 8.2), MySQL (`lms_lvnt`), Tailwind CSS, Alpine.js, Chart.js, VNPAY (HMAC-SHA512)  
+**Phiên bản:** 2.0 (Đồng bộ 100% với mã nguồn hoàn thiện phục vụ Phản biện & Bảo vệ LVTN)  
+**Phạm vi:** Tài liệu cơ sở (Single Source of Truth — SSOT) phục vụ xây dựng Sơ đồ BFD, Sơ đồ Use Case, Đặc tả Use Case chi tiết, Sơ đồ Hoạt động (Activity Diagram), Sơ đồ Tuần tự (Sequence Diagram), Yêu cầu Phi chức năng và đối chiếu với CSDL **21 bảng chuẩn hóa** (100% vận hành trực tiếp trên hệ thống).
 
 ---
 
@@ -9,129 +10,119 @@
 1. [CẤU TRÚC PHÂN RÃ CHỨC NĂNG TỔNG THỂ (BFD TREE)](#1-cấu-trúc-phân-rã-chức-năng-tổng-thể-bfd-tree)
 2. [DANH MỤC BẢNG ĐẶC TẢ TÍNH NĂNG THEO PHÂN HỆ](#2-danh-mục-bảng-đặc-tả-tính-năng-theo-phân-hệ)
    - [Phân hệ 1 (F1): Xác thực, Người dùng & Hồ sơ Cá nhân](#phân-hệ-1-f1-xác-thực-người-dùng--hồ-sơ-cá-nhân)
-   - [Phân hệ 2 (F2): Khám phá, Đơn hàng & Thanh toán Trực tuyến](#phân-hệ-2-f2-khám-phá-đơn-hàng--thanh-toán-trực-tuyến)
-   - [Phân hệ 3 (F3): Quản lý & Biên soạn Nội dung Đào tạo](#phân-hệ-3-f3-quản-lý--biên-soạn-nội-dung-đào-tạo)
-   - [Phân hệ 4 (F4): Không gian Học tập, Đánh giá & Tương tác (Core)](#phân-hệ-4-f4-không-gian-học-tập-đánh-giá--tương-tác-core)
+   - [Phân hệ 2 (F2): Khám phá, Đơn hàng & Thanh toán Trực tuyến VNPAY](#phân-hệ-2-f2-khám-phá-đơn-hàng--thanh-toán-trực-tuyến-vnpay)
+   - [Phân hệ 3 (F3): Quản lý & Biên soạn Nội dung Đào tạo (EduMaster Lesson Studio)](#phân-hệ-3-f3-quản-lý--biên-soạn-nội-dung-đào-tạo-edumaster-lesson-studio)
+   - [Phân hệ 4 (F4): Không gian Học tập, Đánh giá & Chứng chỉ (Core)](#phân-hệ-4-f4-không-gian-học-tập-đánh-giá--chứng-chỉ-core)
    - [Phân hệ 5 (F5): Báo cáo Thống kê & Quản trị Tài chính](#phân-hệ-5-f5-báo-cáo-thống-kê--quản-trị-tài-chính)
 3. [MA TRẬN TRUY VẾT TÍNH NĂNG VÀ CƠ SỞ DỮ LIỆU (TRACEABILITY MATRIX)](#3-ma-trận-truy-vết-tính-năng-và-cơ-sở-dữ-liệu-traceability-matrix)
 4. [YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS - NFR)](#4-yêu-cầu-phi-chức-năng-non-functional-requirements---nfr)
-   - [4.1. Hiệu năng & Khả năng Tải (Performance & Scalability)](#41-hiệu-năng--khả-năng-tải-performance--scalability)
-   - [4.2. An toàn & Bảo mật Thông tin (Security & Authorization)](#42-an-toàn--bảo-mật-thông-tin-security--authorization)
-   - [4.3. Tính Toàn vẹn & Độ tin cậy (Reliability & Integrity)](#43-tính-toàn-vẹn--độ-tin-cậy-reliability--integrity)
-   - [4.4. Trải nghiệm & Khả năng Sử dụng (Usability & UX/UI)](#44-trải-nghiệm--khả-năng-sử-dụng-usability--uxui)
-   - [4.5. Khả năng Bảo trì & Mở rộng Mã nguồn (Maintainability & Clean Architecture)](#45-khả-năng-bảo-trì--mở-rộng-mã-nguồn-maintainability--clean-architecture)
-   - [4.6. Tính Tương thích Môi trường (Compatibility)](#46-tính-tương-thích-môi-trường-compatibility)
-5. [HƯỚNG DẪN KẾ THỪA CHO CÁC MÔ HÌNH THIẾT KẾ TIẾP THEO](#5-hướng-dẫn-kế-thừa-cho-các-mô-hình-thiết-kế-tiếp-theo)
+5. [ĐỊNH HƯỚNG PHÁT TRIỂN TƯƠNG LAI (CHƯƠNG 5 — MỤC 5.3)](#5-định-hướng-phát-triển-tương-lai-chương-5--mục-53)
 
 ---
 
 ## 1. CẤU TRÚC PHÂN RÃ CHỨC NĂNG TỔNG THỂ (BFD TREE)
 
-Cây phân rã chức năng (Business Function Diagram - BFD) được chia thành **5 Phân hệ chính** với **28 chức năng thành phần**, bao quát toàn bộ hoạt động của 4 tác nhân: **Khách (Guest)**, **Học viên (Student)**, **Giảng viên (Instructor)** và **Quản trị viên (Admin)**.
+Cây phân rã chức năng (Business Function Diagram — BFD) được chia thành **5 Phân hệ chính** với **27 chức năng thành phần đã triển khai hoàn chỉnh**, phục vụ 4 tác nhân: **Khách (Guest)**, **Học viên (Student)**, **Giảng viên (Instructor)** *(2 Actor độc lập hoàn toàn)* và **Quản trị viên (Admin)**.
 
-```
-HỆ THỐNG QUẢN LÝ HỌC TẬP (LMS)
+```text
+HỆ THỐNG QUẢN LÝ HỌC TẬP TRỰC TUYẾN (EDUMASTER LMS)
 │
 ├── [F1] PHÂN HỆ XÁC THỰC & NGƯỜI DÙNG
-│   ├── F1.1: Đăng ký tài khoản học viên
-│   ├── F1.2: Đăng nhập & Xác thực hệ thống
-│   ├── F1.3: Quản lý thông tin hồ sơ cá nhân
-│   ├── F1.4: Đăng ký trở thành giảng viên
-│   ├── F1.5: Cấu hình hồ sơ giảng viên & Tài khoản nhận tiền
-│   └── F1.6: Quản lý & Khóa/Mở khóa tài khoản người dùng
+│   ├── F1.1: Đăng ký tài khoản Học viên (/register/student)
+│   ├── F1.2: Đăng nhập & Xác thực đa vai trò (/login)
+│   ├── F1.3: Quản lý hồ sơ cá nhân & Đổi mật khẩu Học viên (/profile)
+│   ├── F1.4: Đăng ký tài khoản Giảng viên đối tác (/register/instructor)
+│   ├── F1.5: Cấu hình hồ sơ Giảng viên & Tài khoản ngân hàng nhận tiền (/instructor/profile, /instructor/wallet)
+│   └── F1.6: Quản lý & Khóa/Mở khóa tài khoản người dùng (/admin/users)
 │
-├── [F2] PHÂN HỆ KHÁM PHÁ & THƯƠNG MẠI
-│   ├── F2.1: Tìm kiếm & Lọc khóa học đa tiêu chí
-│   ├── F2.2: Xem chi tiết khóa học & Học thử miễn phí
-│   ├── F2.3: Quản lý Cây danh mục khóa học đa cấp
-│   ├── F2.4: Quản lý & Kiểm tra mã giảm giá (Coupon)
-│   ├── F2.5: Đặt hàng & Khởi tạo giao dịch thanh toán
-│   ├── F2.6: Xử lý Webhook (IPN) & Kích hoạt ghi danh tự động
-│   └── F2.7: Tra cứu đơn hàng & Lịch sử giao dịch
+├── [F2] PHÂN HỆ KHÁM PHÁ & THƯƠNG MẠI (VNPAY)
+│   ├── F2.1: Tìm kiếm & Lọc khóa học đa tiêu chí (/, /courses)
+│   ├── F2.2: Xem chi tiết khóa học, Trailer & Học thử miễn phí (/courses/{slug})
+│   ├── F2.3: Quản lý Cây danh mục khóa học đa cấp Cha–Con (/admin/categories)
+│   ├── F2.4: Quản lý & Kiểm tra áp dụng mã giảm giá Coupon (/admin/coupons, /cart)
+│   ├── F2.5: Giỏ hàng, Ghi danh miễn phí & Khởi tạo thanh toán VNPAY (/cart, /checkout)
+│   ├── F2.6: Xác thực phản hồi VNPAY (HMAC-SHA512), Ghi danh tự động & Chia doanh thu 70/30
+│   └── F2.7: Tra cứu lịch sử đơn hàng & Đối soát giao dịch (/profile, /admin/orders)
 │
 ├── [F3] PHÂN HỆ BIÊN SOẠN & KIỂM DUYỆT KHÓA HỌC
-│   ├── F3.1: Quản lý thông tin cơ bản & Định giá khóa học
+│   ├── F3.1: Quản lý thông tin cơ bản, Ảnh bìa & Định giá khóa học (/instructor/courses)
 │   ├── F3.2: Quản lý cấu trúc Chương học (Chapters)
-│   ├── F3.3: Quản lý Bài giảng (Video & Bài đọc Article)
-│   ├── F3.4: Xây dựng Ngân hàng câu hỏi & Đề thi trắc nghiệm (Quiz)
-│   ├── F3.5: Gửi yêu cầu phê duyệt khóa học (Submit for Review)
-│   └── F3.6: Kiểm duyệt nội dung & Xuất bản khóa học
+│   ├── F3.3: Trình soạn thảo Bài giảng Đa khối (EduMaster Lesson Studio: Rich-Text, Video, Code, Ôn tập nhanh, Tài liệu đính kèm) & Xem trước phòng học
+│   ├── F3.4: Xây dựng Ngân hàng câu hỏi & Đề thi trắc nghiệm chính thức (Quiz Builder)
+│   ├── F3.5: Gửi yêu cầu phê duyệt khóa học & Khóa chỉnh sửa khi chờ duyệt (Submit for Review)
+│   └── F3.6: Kiểm duyệt nội dung, Xem thử phòng học & Xuất bản/Từ chối khóa học (/admin/courses)
 │
-├── [F4] PHÂN HỆ KHÔNG GIAN HỌC TẬP & TƯƠNG TÁC (CORE)
-│   ├── F4.1: Quản lý danh sách khóa học của tôi (My Learning)
-│   ├── F4.2: Trình phát video đa phương tiện & Resume Playback
-│   ├── F4.3: Điều khiển mở khóa học tuần tự (Sequential Engine)
-│   ├── F4.4: Tạo & Điều hướng ghi chú video theo Timestamp
-│   ├── F4.5: Làm bài kiểm tra trắc nghiệm & Chấm điểm tự động
-│   ├── F4.6: Cấp chứng chỉ điện tử PDF & Tra cứu xác thực QR
-│   ├── F4.7: Thảo luận hỏi đáp đa tầng dưới bài học (Nested Q&A)
-│   └── F4.8: Đánh giá số sao & Phản hồi nhận xét khóa học
+├── [F4] PHÂN HỆ KHÔNG GIAN HỌC TẬP, ĐÁNH GIÁ & CHỨNG CHỈ (CORE)
+│   ├── F4.1: Bảng điều khiển Khóa học của tôi (My Learning) (/my-learning)
+│   ├── F4.2: Phòng học nền tối Dark Theater Mode (Video, Rich-Text, Code, Ôn tập nhanh, Tài liệu tải về)
+│   ├── F4.3: Đánh dấu hoàn thành bài học & Theo dõi phần trăm tiến độ khóa học
+│   ├── F4.4: Ghi chú video tự động theo mốc thời gian (Auto-Pause, AJAX, Click tua video)
+│   ├── F4.5: Làm bài kiểm tra trắc nghiệm Quiz có đếm giờ & Chấm điểm tự động
+│   ├── F4.6: Tự động cấp Chứng chỉ điện tử (QR Code, In/Lưu PDF) & Tra cứu xác thực công khai
+│   └── F4.7: Đánh giá số sao (1–5 sao) & Phản hồi công khai của Giảng viên
 │
 └── [F5] PHÂN HỆ BÁO CÁO THỐNG KÊ & TÀI CHÍNH
-    ├── F5.1: Quản lý ví doanh thu & Lập yêu cầu rút tiền
-    ├── F5.2: Phê duyệt yêu cầu rút tiền & Đối soát tài chính
-    ├── F5.3: Thống kê tiến độ học tập & Doanh thu theo khóa
-    └── F5.4: Dashboard thống kê KPI & Báo cáo tổng thể hệ thống
+    ├── F5.1: Quản lý ví doanh thu (70%) & Lập yêu cầu rút tiền (/instructor/wallet)
+    ├── F5.2: Phê duyệt rút tiền (Upload biên lai) & Từ chối hoàn ví tự động (/admin/payouts)
+    ├── F5.3: Dashboard Giảng viên & Theo dõi tiến độ từng Học viên (/instructor, /instructor/students)
+    └── F5.4: Dashboard thống kê KPI & Biểu đồ doanh thu toàn sàn (/admin)
 ```
 
 ---
 
 ## 2. DANH MỤC BẢNG ĐẶC TẢ TÍNH NĂNG THEO PHÂN HỆ
 
----
-
 ### PHÂN HỆ 1 (F1): XÁC THỰC, NGƯỜI DÙNG & HỒ SƠ CÁ NHÂN
 
 | Mã CN | Tên Chức năng | Tác nhân | Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống | Bảng CSDL Tác động | Ưu tiên |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **F1.1** | Đăng ký tài khoản | Khách (Guest) | Tiếp nhận Họ tên, Email, Mật khẩu. Kiểm tra tính hợp lệ của định dạng email, mật khẩu tối thiểu 8 ký tự, xác nhận email chưa từng tồn tại trên hệ thống. Mã hóa mật khẩu bằng thuật toán Bcrypt và tạo tài khoản với vai trò mặc định là `student`. Gửi mail chào mừng qua Queue. | `users` (Insert) | **Must-Have** |
-| **F1.2** | Đăng nhập & Đăng xuất | Khách, Người dùng | Xác thực thông tin qua Email và Mật khẩu. Hỗ trợ ghi nhớ đăng nhập (`remember_token`). Kiểm tra trạng thái tài khoản: nếu `status = 'banned'` thì chặn truy cập và thông báo lý do. Cấp Session/Token đăng nhập thành công; hỗ trợ tính năng Hủy phiên đăng xuất an toàn. | `users` (Read, Update) | **Must-Have** |
-| **F1.3** | Quản lý hồ sơ cá nhân | Người dùng | Cho phép cập nhật thông tin: Họ tên, tải lên/thay đổi ảnh đại diện (`avatar`), đổi mật khẩu (yêu cầu xác minh mật khẩu cũ chính xác). | `users` (Update) | **Must-Have** |
-| **F1.4** | Đăng ký làm Giảng viên | Học viên (Student) | Học viên điền thông tin xin cấp quyền giảng dạy: Tiêu đề chuyên môn, tiểu sử, số tài khoản ngân hàng. Hệ thống chuyển đổi vai trò tài khoản thành `instructor` và khởi tạo bản ghi hồ sơ chuyên môn kèm ví tài chính. | `users` (Update), `instructor_profiles` (Insert) | **Must-Have** |
-| **F1.5** | Cấu hình hồ sơ Giảng viên | Giảng viên | Cập nhật chức danh nghề nghiệp (`headline`), tiểu sử kinh nghiệm (`bio`), cấu hình tài khoản thụ hưởng thanh toán gồm tên ngân hàng, số tài khoản và tên chủ thẻ phục vụ nhận tiền rút. | `instructor_profiles` (Update) | **Must-Have** |
-| **F1.6** | Quản lý & Phân quyền người dùng | Quản trị viên (Admin) | Xem danh sách người dùng, lọc theo vai trò (`student`, `instructor`, `admin`) hoặc trạng thái (`active`, `banned`). Thực hiện khóa tài khoản vi phạm hoặc mở khóa tài khoản; cấp quyền quản trị viên phụ. | `users` (Read, Update) | **Must-Have** |
+| **F1.1** | Đăng ký tài khoản Học viên | Khách (Guest) | Tiếp nhận Họ tên, Email, Mật khẩu và xác nhận mật khẩu tại `/register/student`. Kiểm tra định dạng email, mật khẩu tối thiểu 6 ký tự, email duy nhất. Mã hóa mật khẩu bằng Bcrypt và tạo tài khoản `role = 'student'`. | `users` (Insert) | **Must-Have** |
+| **F1.2** | Đăng nhập & Xác thực đa vai trò | Khách, Người dùng | Xác thực qua Email & Mật khẩu tại `/login`. Chặn đăng nhập nếu `status = 'banned'`. Tự động điều hướng theo vai trò: `admin` $\rightarrow$ `/admin`, `instructor` $\rightarrow$ `/instructor`, `student` $\rightarrow$ `/`. Hỗ trợ Đăng xuất an toàn. | `users` (Read, Update) | **Must-Have** |
+| **F1.3** | Quản lý hồ sơ cá nhân Học viên | Học viên | Cập nhật Họ tên, tải ảnh đại diện (`avatar`), đổi mật khẩu (xác minh mật khẩu hiện tại). Không tích hợp nâng quyền sang Giảng viên (2 Actor độc lập). | `users` (Update) | **Must-Have** |
+| **F1.4** | Đăng ký tài khoản Giảng viên đối tác | Khách (Guest) | Form đăng ký độc lập tại `/register/instructor` gồm 4 trường (Họ tên, Email, Mật khẩu, Xác nhận mật khẩu). Tạo tài khoản `role = 'instructor'` đồng thời khởi tạo bản ghi `instructor_profiles` kèm ví `wallet_balance = 0`. | `users` (Insert), `instructor_profiles` (Insert) | **Must-Have** |
+| **F1.5** | Cấu hình hồ sơ Giảng viên & Ngân hàng | Giảng viên | Cập nhật Họ tên, Avatar, Chức danh (`headline`), Tiểu sử (`bio`), đổi mật khẩu tại `/instructor/profile`; cấu hình thông tin ngân hàng thụ hưởng (`bank_name`, `bank_account_number`, `bank_account_name`) tại `/instructor/wallet`. | `users` (Update), `instructor_profiles` (Update) | **Must-Have** |
+| **F1.6** | Quản lý & Khóa/Mở khóa người dùng | Admin | Xem, tìm kiếm, lọc danh sách người dùng theo vai trò (`student`, `instructor`, `admin`) và trạng thái (`active`, `banned`). Thực hiện khóa/mở khóa tài khoản vi phạm (có cơ chế chống Admin tự khóa chính mình). | `users` (Read, Update) | **Must-Have** |
 
 ---
 
-### PHÂN HỆ 2 (F2): KHÁM PHÁ, ĐƠN HÀNG & THANH TOÁN TRỰC TUYẾN
+### PHÂN HỆ 2 (F2): KHÁM PHÁ, ĐƠN HÀNG & THANH TOÁN TRỰC TUYẾN VNPAY
 
 | Mã CN | Tên Chức năng | Tác nhân | Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống | Bảng CSDL Tác động | Ưu tiên |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **F2.1** | Tìm kiếm & Lọc khóa học | Khách, Học viên | Tìm kiếm theo từ khóa trong tiêu đề/mô tả khóa học; kết hợp bộ lọc đa chiều: theo Danh mục, mức giá (Miễn phí/Có phí), cấp độ (`beginner`, `intermediate`, `advanced`, `all`), sắp xếp theo mới nhất, đánh giá cao nhất hoặc bán chạy nhất. Chỉ hiển thị các khóa học có trạng thái `status = 'published'`. | `courses`, `categories` (Read) | **Must-Have** |
-| **F2.2** | Xem chi tiết & Học thử miễn phí | Khách, Học viên | Hiển thị Trang giới thiệu khóa học: Mục tiêu học tập, yêu cầu, tổng thời lượng, số bài học, video trailer giới thiệu, giáo trình chi tiết và danh sách đánh giá sao. Cho phép người dùng bấm xem trực tiếp nội dung các bài học có đánh dấu `is_free_preview = TRUE` mà không cần mua khóa học. | `courses`, `chapters`, `lessons`, `lesson_videos`, `course_reviews` (Read) | **Must-Have** |
-| **F2.3** | Quản lý Danh mục khóa học đa cấp | Admin | Quản lý cây danh mục đào tạo (hỗ trợ danh mục cha - con thông qua `parent_id`): Thêm mới danh mục, cập nhật tên, tự động sinh slug SEO, gán mã icon hiển thị và sắp xếp thứ tự hiển thị (`order`). | `categories` (CRUD) | **Must-Have** |
-| **F2.4** | Quản lý & Kiểm tra mã giảm giá | Admin, Học viên | • Admin: Tạo mã khuyến mãi (`code`), loại chiết khấu (% hoặc số tiền cố định), giá trị giảm, hạn sử dụng và số lượt dùng tối đa.<br>• Học viên: Nhập mã tại trang Checkout. Hệ thống kiểm tra hợp lệ: còn hạn sử dụng, chưa vượt `max_uses`. Nếu thỏa mãn, áp dụng tính lại `discount_amount` và `final_amount`. | `coupons` (CRUD, Update `used_count`) | **Should-Have** |
-| **F2.5** | Đặt hàng & Khởi tạo thanh toán | Học viên | Kiểm tra điều kiện: Học viên chưa từng sở hữu khóa học (`enrollments`) và không phải là tác giả khóa học. Tạo bản ghi đơn hàng (`orders`) với trạng thái `pending`, lưu mã `coupon_id` (nếu có áp dụng mã hợp lệ) và chi tiết giá khóa học vào `order_items`. Nếu đơn hàng có giá trị $0$ (khóa học miễn phí), chuyển thẳng sang trạng thái `completed`. Nếu có phí, hệ thống sinh mã chữ ký số (Checksum HMAC-SHA512) và chuyển hướng học viên sang Cổng thanh toán VNPAY/MoMo. | `orders` (Insert kèm `coupon_id`), `order_items` (Insert) | **Must-Have** |
-| **F2.6** | Xử lý Webhook (IPN) & Kích hoạt ghi danh | Hệ thống, Cổng TT (VNPAY) | Tiếp nhận phản hồi ngầm (Instant Payment Notification) từ cổng thanh toán. Kiểm tra xác thực chữ ký bảo mật. Nếu giao dịch thành công: cập nhật `orders.payment_status = 'completed'`, tăng `coupons.used_count` (nếu đơn hàng có áp dụng mã `coupon_id`), lưu `transaction_id`, tự động tạo bản ghi trong bảng `enrollments` cấp quyền vào học cho học viên, cộng $70\%$ doanh thu vào ví giảng viên (`wallet_balance`), và đẩy Job gửi email hóa đơn điện tử vào Queue. | `orders` (Update), `coupons` (Update `used_count`), `enrollments` (Insert), `instructor_profiles` (Update) | **Must-Have** |
-| **F2.7** | Tra cứu đơn hàng & Lịch sử giao dịch | Học viên, Admin | • Học viên: Xem danh sách các đơn hàng cá nhân đã thanh toán, ngày mua, giá tiền và trạng thái giao dịch.<br>• Admin: Xem toàn bộ giao dịch trên toàn hệ thống, lọc theo ngày/trạng thái/mã đối soát ngân hàng. | `orders`, `order_items`, `courses` (Read) | **Must-Have** |
+| **F2.1** | Tìm kiếm & Lọc khóa học | Khách, Học viên | Tìm kiếm theo từ khóa; lọc theo Danh mục (cha/con), Cấp độ (`all`, `beginner`, `intermediate`, `advanced`), Mức giá (Miễn phí/Có phí); sắp xếp theo mới nhất, phổ biến, giá tăng/giảm. Chỉ hiển thị khóa học `status = 'published'`. | `courses`, `categories`, `course_reviews` (Read) | **Must-Have** |
+| **F2.2** | Xem chi tiết & Học thử miễn phí | Khách, Học viên | Hiển thị đầy đủ mô tả, video trailer, danh sách chương/bài học, thông tin giảng viên và đánh giá sao. Cho phép xem thử ngay (Modal Video / Bài đọc sạch HTML) các bài có `is_free_preview = TRUE` mà không cần mua. | `courses`, `chapters`, `lessons`, `lesson_videos`, `lesson_articles`, `course_reviews` (Read) | **Must-Have** |
+| **F2.3** | Quản lý Danh mục khóa học đa cấp | Admin | Thêm, sửa, xóa cây danh mục phân cấp Cha–Con (`parent_id`), tự sinh slug SEO, gán icon và thứ tự `order`. Có rào chắn chống xóa danh mục đang chứa khóa học hoặc danh mục con (`RESTRICT`). | `categories` (CRUD) | **Must-Have** |
+| **F2.4** | Quản lý & Áp dụng mã giảm giá | Admin, Học viên | • Admin: CRUD mã khuyến mãi (`code`), loại giảm (`percentage`/`fixed`), giá trị, giới hạn lượt `max_uses`, hạn dùng `expires_at`.<br>• Học viên: Nhập mã tại Giỏ hàng; hệ thống xác thực điều kiện hợp lệ và tính lại `discount_amount`, `final_amount`. | `coupons` (CRUD, Update `used_count`) | **Should-Have** |
+| **F2.5** | Giỏ hàng & Khởi tạo thanh toán VNPAY | Học viên | Thêm/xóa khóa học trong Giỏ hàng Session (chặn mua trùng khóa đã sở hữu hoặc khóa của chính giảng viên). Nếu khóa miễn phí (`0đ`): ghi danh 1-click. Nếu có phí: tạo đơn `orders` (`pending`, `payment_method = 'vnpay'`) + `order_items`, ký chữ ký điện tử **HMAC-SHA512** (múi giờ `Asia/Ho_Chi_Minh`, `vnp_ExpireDate` 15 phút) và chuyển hướng sang **Cổng VNPAY Sandbox** (tự động chuyển sang màn hình VNPAY Sandbox mô phỏng nội bộ nếu chưa cấu hình key `.env`). | `orders` (Insert), `order_items` (Insert) | **Must-Have** |
+| **F2.6** | Xác thực VNPAY Return & Chia doanh thu 70/30 | Hệ thống, VNPAY | Tiếp nhận phản hồi tại `/payment/vnpay-return`, kiểm tra chữ ký `HMAC-SHA512`, mã `vnp_ResponseCode = '00'` và đối chiếu khớp số tiền `vnp_Amount`. Thực thi nguyên tử trong `DB::transaction` + `lockForUpdate()` (chống F5 cộng tiền 2 lần): cập nhật đơn `completed`, tăng `coupons.used_count`, tạo bản ghi `enrollments` và cộng **70% thực thu** vào `instructor_profiles.wallet_balance`. | `orders`, `coupons`, `enrollments`, `instructor_profiles` | **Must-Have** |
+| **F2.7** | Tra cứu đơn hàng & Đối soát giao dịch | Học viên, Admin | • Học viên: Xem lịch sử đơn hàng cá nhân tại `/profile`.<br>• Admin: Tra cứu toàn bộ đơn hàng theo mã đơn, mã GD VNPAY, trạng thái; mở Modal Audit Trail kiểm tra phân chia doanh thu 70% / 30%. | `orders`, `order_items`, `courses`, `coupons` (Read) | **Must-Have** |
 
 ---
 
-### PHÂN HỆ 3 (F3): QUẢN LÝ & BIÊN SOẠN NỘI DUNG ĐÀO TẠO
+### PHÂN HỆ 3 (F3): QUẢN LÝ & BIÊN SOẠN NỘI DUNG ĐÀO TẠO (EDUMASTER LESSON STUDIO)
 
 | Mã CN | Tên Chức năng | Tác nhân | Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống | Bảng CSDL Tác động | Ưu tiên |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **F3.1** | Quản lý thông tin & Định giá khóa học | Giảng viên | Thêm mới hoặc chỉnh sửa khóa học: Nhập tiêu đề, tóm tắt, mô tả chi tiết (WYSIWYG/Markdown), chọn danh mục, chọn cấp độ, tải ảnh đại diện (`thumbnail`), video giới thiệu (`promo_video_url`), thiết lập giá gốc và giá bán khuyến mãi. Trạng thái khởi tạo mặc định là `draft`. | `courses` (CRUD) | **Must-Have** |
-| **F3.2** | Quản lý cấu trúc Chương học | Giảng viên | Quản lý phân đoạn nội dung cấp 1 trong khóa học: Thêm chương mới, sửa tên chương, xóa chương, thiết lập chỉ số thứ tự (`order`) để bài giảng được hiển thị tuần tự. | `chapters` (CRUD) | **Must-Have** |
-| **F3.3** | Quản lý Bài học (Video & Article) | Giảng viên | Thêm bài học mới trực thuộc chương: Đặt tiêu đề, chọn định dạng (`video` hoặc `article`), chỉ số thứ tự và bật/tắt cờ học thử (`is_free_preview`).<br>• Nếu là `video`: Lưu liên kết/upload video và tổng thời lượng (`duration_seconds`).<br>• Nếu là `article`: Soạn thảo nội dung văn bản kèm code, hình ảnh vào `lesson_articles`. | `lessons` (CRUD), `lesson_videos` (CRUD), `lesson_articles` (CRUD) | **Must-Have** |
-| **F3.4** | Xây dựng Ngân hàng câu hỏi & Bài thi Quiz | Giảng viên | Tạo bài kiểm tra trắc nghiệm gán với bài học loại `quiz`: Cấu hình tỷ lệ % điểm đạt (`pass_percentage`), thời gian làm bài (`time_limit_minutes`). Thêm danh sách câu hỏi (`quiz_questions`), phần giải thích đáp án và các lựa chọn trả lời (`quiz_answers`) kèm cờ đánh dấu đáp án đúng (`is_correct`). | `quizzes` (CRUD), `quiz_questions` (CRUD), `quiz_answers` (CRUD) | **Must-Have** |
-| **F3.5** | Gửi yêu cầu duyệt khóa học | Giảng viên | Kiểm tra danh mục kiểm tra chất lượng tối thiểu: Phải có ít nhất 1 chương, ít nhất 1 bài học hoàn chỉnh và ảnh bìa hợp lệ. Chuyển trạng thái khóa học từ `draft` hoặc `rejected` sang `pending`. Khóa quyền chỉnh sửa cấu trúc quan trọng trong thời gian chờ duyệt. | `courses` (Update `status = 'pending'`) | **Must-Have** |
-| **F3.6** | Kiểm duyệt & Xuất bản khóa học | Admin | Xem danh sách các khóa học chờ duyệt. Quản trị viên có màn hình xem thử toàn bộ nội dung giáo trình, video và bài tập trắc nghiệm.<br>• Phê duyệt (Approve): Cập nhật `status = 'published'`, khóa học chính thức xuất hiện trên sàn; gửi mail chúc mừng.<br>• Từ chối (Reject): Bắt buộc nhập lý do chi tiết vào `rejection_reason` và chuyển `status = 'rejected'` để giảng viên sửa lại. | `courses` (Update `status`, `rejection_reason`) | **Must-Have** |
+| **F3.1** | Quản lý thông tin & Định giá khóa học | Giảng viên | Tạo mới/chỉnh sửa thông tin khóa học, chọn danh mục, cấp độ, tải ảnh bìa (upload file thật, ảnh mẫu có sẵn hoặc URL), nhập link video trailer, cấu hình giá gốc và giá bán. Khởi tạo ở trạng thái `draft`. | `courses` (CRUD) | **Must-Have** |
+| **F3.2** | Quản lý cấu trúc Chương học | Giảng viên | Thêm chương mới, đổi tên trực tiếp (inline), xóa chương và sắp xếp thứ tự ngay trên cột trái của màn hình Lesson Studio qua API JSON. | `chapters` (CRUD) | **Must-Have** |
+| **F3.3** | Trình soạn thảo Bài giảng Đa khối & Tài liệu (Lesson Studio) | Giảng viên | Soạn bài giảng đa phương tiện dạng thẻ khối linh hoạt (lên/xuống/xóa, tự động lưu Auto-save) gồm **8 loại khối**: Video Embed, Tiêu đề, **Văn bản Rich-Text WYSIWYG (bôi đậm, nghiêng, gạch chân, danh sách, trích dẫn, code inline, chèn link, lọc XSS)**, Hình ảnh upload thật, Hộp Ghi chú/Mẹo, Mã nguồn, Accordion, và **Câu hỏi Ôn tập nhanh (`quick_check`)**. Hỗ trợ **Tài liệu đính kèm bài học** (upload file PDF/ZIP/Office ≤ 20MB & dán link ngoài). Toàn bộ cấu trúc lưu JSON vào `lesson_articles.content`, tự đồng bộ `lesson_videos`. Tích hợp nút **Xem thử như Học viên**. | `lessons`, `lesson_videos`, `lesson_articles` (CRUD) | **Must-Have** |
+| **F3.4** | Xây dựng Đề thi Trắc nghiệm chính thức (Quiz Builder) | Giảng viên | Tích hợp trực tiếp trong Lesson Studio (và trang quản lý Ngân hàng Quiz `/instructor/quizzes`): cấu hình điểm đạt (`pass_percentage`), thời gian làm bài (`time_limit_minutes`), soạn câu hỏi, 4 phương án trả lời, đánh dấu đáp án đúng và lời giải thích. Đồng bộ nguyên tử trong `DB::transaction`. | `quizzes`, `quiz_questions`, `quiz_answers` (CRUD) | **Must-Have** |
+| **F3.5** | Gửi yêu cầu phê duyệt khóa học | Giảng viên | Kiểm tra khóa học có tối thiểu 1 bài học. Chuyển `courses.status` sang `pending`. Toàn bộ Studio tự động khóa sang chế độ chỉ đọc (`403` nếu cố chỉnh sửa) cho đến khi Admin duyệt xong. | `courses` (Update `status = 'pending'`) | **Must-Have** |
+| **F3.6** | Kiểm duyệt & Xuất bản khóa học | Admin | Xem danh sách chờ duyệt, thẩm định toàn bộ giáo trình, xem thử phòng học thực tế (`/admin/courses/{id}/preview` — thấy đủ khối Studio, tài liệu, Quiz). Phê duyệt (`published`) hoặc Từ chối (`rejected` kèm `rejection_reason` bắt buộc). | `courses` (Update `status`, `rejection_reason`) | **Must-Have** |
 
 ---
 
-### PHÂN HỆ 4 (F4): KHÔNG GIAN HỌC TẬP, ĐÁNH GIÁ & TƯƠNG TÁC (CORE)
+### PHÂN HỆ 4 (F4): KHÔNG GIAN HỌC TẬP, ĐÁNH GIÁ & CHỨNG CHỈ (CORE)
 
 | Mã CN | Tên Chức năng | Tác nhân | Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống | Bảng CSDL Tác động | Ưu tiên |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **F4.1** | Quản lý khóa học của tôi (My Learning) | Học viên | Bảng điều khiển cá nhân hiển thị tất cả các khóa học đã ghi danh (`enrollments`). Hiển thị thanh tiến độ phần trăm hoàn thành, tổng số bài đã học / tổng số bài, nút bấm "Tiếp tục học" dẫn thẳng vào bài học đang học dở gần nhất. | `enrollments`, `courses`, `lesson_progress` (Read) | **Must-Have** |
-| **F4.2** | Trình phát bài giảng & Resume Playback | Học viên | Trình phát video chuyên nghiệp: Cho phép chỉnh tốc độ ($0.75x, 1x, 1.25x, 1.5x, 2x$), bật toàn màn hình, chuyển bài trước/sau. Cứ mỗi 5-10 giây hoặc khi tạm dừng, JavaScript gửi beacon AJAX cập nhật số giây dừng xem (`last_watch_second`) vào database. Khi học viên quay lại học, video tự động nhảy đến đúng giây đó để phát tiếp. | `lesson_progress` (Insert/Update `last_watch_second`) | **Must-Have** |
-| **F4.3** | Mở khóa học tuần tự (Sequential Engine) | Hệ thống, Học viên | Cơ chế quản lý học tập nghiêm ngặt (theo mô hình F8): Học viên chỉ được mở khóa bài học $N+1$ khi bài học $N$ đã đạt cờ `is_completed = TRUE` (xem $\ge 80\%$ thời lượng video hoặc vượt qua bài Quiz). Danh sách bài học bên thanh bên (Sidebar) hiển thị trực quan các bài đã xong (icon xanh), bài đang học và các bài chưa mở (icon ổ khóa xám). | `lesson_progress` (Read, Update `is_completed`) | **Must-Have** |
-| **F4.4** | Tạo & Điều hướng ghi chú theo Timestamp | Học viên | Khi xem video, học viên bấm "Tạo ghi chú": Trình phát tự động tạm dừng, lấy mốc giây hiện tại (`timestamp_second`), học viên nhập nội dung và bấm lưu. Danh sách ghi chú hiển thị ở tab bên cạnh kèm mốc thời gian dạng `MM:SS`. Khi nhấp vào ghi chú bất kỳ, trình phát tự động tua đến đúng giây đó và phát video. | `lesson_notes` (CRUD) | **Should-Have (Điểm cộng)** |
-| **F4.5** | Làm bài kiểm tra Quiz & Chấm điểm tự động | Học viên | Học viên thực hiện bài trắc nghiệm: Đếm ngược thời gian nếu có cài đặt `time_limit_minutes`. Khi bấm nộp bài, hệ thống so sánh các đáp án chọn với `quiz_answers.is_correct`, tính điểm số theo thang $100\%$. Nếu điểm $\ge pass\_percentage$, cập nhật `is_passed = TRUE` và tự động đánh dấu hoàn thành bài học để mở bài tiếp. Hiển thị giải thích chi tiết câu trả lời. | `quiz_submissions` (Insert), `lesson_progress` (Update) | **Must-Have** |
-| **F4.6** | Cấp chứng chỉ PDF & Tra cứu xác thực QR | Học viên, Khách | Khi tất cả bài học trong khóa đều có `is_completed = TRUE`, hệ thống tự động sinh một mã định danh ngẫu nhiên không trùng lặp (`certificate_code` dạng UUID), kết xuất file chứng chỉ PDF chính quy bằng `dompdf` kèm mã QR code. Bất kỳ ai (nhà tuyển dụng, bạn bè) quét mã QR hoặc truy cập đường dẫn tra cứu đều xem được trang xác minh tính hợp lệ của văn bằng. | `certificates` (Insert, Read), `enrollments` (Update `completed_at`) | **Must-Have** |
-| **F4.7** | Thảo luận hỏi đáp đa tầng (Nested Q&A) | Học viên, Giảng viên | Khu vực thảo luận ngay dưới bài học: Cho phép học viên đăng câu hỏi (hỗ trợ định dạng code markdown). Học viên khác hoặc giảng viên có thể nhấn "Trả lời" dưới từng bình luận cụ thể (lưu vết qua `parent_id` để tạo cây phân cấp trao đổi đa tầng). | `lesson_comments` (CRUD) | **Should-Have** |
-| **F4.8** | Đánh giá & Phản hồi chất lượng khóa học | Học viên, Giảng viên | • Học viên: Đánh giá số sao từ 1 đến 5 sao và viết nhận xét chi tiết sau khi đã ghi danh và học được ít nhất $30\%$ tiến độ (ràng buộc `UNIQUE(user_id, course_id)` ngăn đánh giá nhiều lần).<br>• Giảng viên: Xem danh sách đánh giá của học viên và viết nội dung phản hồi công khai (`instructor_reply`). | `course_reviews` (CRUD) | **Must-Have** |
+| **F4.1** | Khóa học của tôi (My Learning) | Học viên | Hiển thị danh sách khóa học đã ghi danh kèm lọc tab (*Tất cả / Đang học / Đã hoàn thành*), thanh tiến độ `%`, số bài đã xong và nút **Tiếp tục học** / **Xem chứng chỉ**. | `enrollments`, `courses`, `lesson_progress`, `certificates` (Read) | **Must-Have** |
+| **F4.2** | Phòng học nền tối Dark Theater Mode | Học viên | Giao diện tập trung nền tối `#0B0F19`, hiển thị đầy đủ bài giảng đa khối Studio (Video YouTube/MP4, Rich-Text, Ảnh, Mẹo, Mã nguồn, Accordion, tương tác kiểm tra **Ôn tập nhanh** tại chỗ) và **Tab Tài liệu đính kèm** tải về thực hành. | `lessons`, `chapters`, `lesson_videos`, `lesson_articles` (Read) | **Must-Have** |
+| **F4.3** | Đánh dấu hoàn thành bài học & Tính tiến độ | Học viên | Học viên chủ động tích chọn nút **"Đánh dấu hoàn thành"** cho bài giảng (hoặc hệ thống tự động đánh dấu hoàn thành khi Đạt bài thi Quiz). Tự động tính lại `%` tiến độ khóa học và kích hoạt cấp chứng chỉ khi đạt `100%`. | `lesson_progress` (Insert/Update `is_completed`) | **Must-Have** |
+| **F4.4** | Ghi chú video tự động theo mốc thời gian | Học viên | Nút nổi **`+ Thêm ghi chú tại MM:SS`** dùng YouTube IFrame Player API & HTML5 Video API: tự động dừng (Pause) video, tự bắt chính xác mốc giây hiện tại, lưu & xóa ghi chú qua **AJAX không tải lại trang**. Bấm vào mốc `▶ MM:SS` của ghi chú bất kỳ để **tua video về đúng giây đó**. | `lesson_notes` (CRUD) | **Should-Have (Điểm cộng)** |
+| **F4.5** | Làm bài kiểm tra Quiz & Chấm điểm tự động | Học viên | Đồng hồ đếm ngược thời gian làm bài; chấm điểm 100% ở phía Server (chống gian lận), lưu lịch sử làm bài (`quiz_submissions`), hiển thị đáp án đúng/sai kèm giải thích. Nếu điểm $\ge pass\_percentage$, tự động đánh dấu hoàn thành bài Quiz và xét cấp chứng chỉ. | `quiz_submissions` (Insert), `lesson_progress` (Update) | **Must-Have** |
+| **F4.6** | Cấp Chứng chỉ điện tử & Xác thực công khai QR | Học viên, Khách | Khi hoàn thành `100%` số bài học trong khóa, hệ thống tự cập nhật `enrollments.completed_at` và sinh chứng chỉ có mã duy nhất `CERT-YYYY-XXXXXX` kèm **Mã QR**, nút **In / Lưu PDF** (`@media print`) và trang tra cứu xác thực công khai tại `/verify-certificate`. | `certificates` (Insert, Read), `enrollments` (Update `completed_at`) | **Must-Have** |
+| **F4.7** | Đánh giá sao & Phản hồi chất lượng khóa học | Học viên, Giảng viên | • Học viên đã ghi danh gửi/cập nhật đánh giá 1–5 sao kèm nhận xét (`UNIQUE(user_id, course_id)`).<br>• Giảng viên lọc đánh giá theo khóa học/số sao và gửi phản hồi công khai (`instructor_reply`). | `course_reviews` (CRUD) | **Must-Have** |
 
 ---
 
@@ -139,136 +130,64 @@ HỆ THỐNG QUẢN LÝ HỌC TẬP (LMS)
 
 | Mã CN | Tên Chức năng | Tác nhân | Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống | Bảng CSDL Tác động | Ưu tiên |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **F5.1** | Quản lý ví & Yêu cầu rút tiền | Giảng viên | Xem số dư khả dụng (`wallet_balance`), số tiền đang chờ xử lý và lịch sử các lần rút tiền. Khi số dư đạt ngưỡng tối thiểu quy định (VD: $500,000$ VNĐ), giảng viên nhập số tiền muốn rút và gửi yêu cầu giải ngân (`status = 'pending'`). | `instructor_profiles` (Read), `instructor_payouts` (Insert) | **Must-Have** |
-| **F5.2** | Duyệt yêu cầu rút tiền & Đối soát tài chính | Admin | Xem danh sách các yêu cầu rút tiền của giảng viên, thông tin số tài khoản và ngân hàng thụ hưởng. Sau khi chuyển khoản ngoài thực tế, Admin tải ảnh chụp biên lai giao dịch (`receipt_image`) lên hệ thống, cập nhật trạng thái `approved` và trừ số dư ví của giảng viên. Nếu từ chối, nhập lý do vào `note` và hoàn trả số dư ví. | `instructor_payouts` (Update), `instructor_profiles` (Update `wallet_balance`) | **Must-Have** |
-| **F5.3** | Báo cáo hiệu suất khóa học & Học viên | Giảng viên | Thống kê số lượng học viên đã đăng ký theo từng khóa, tổng doanh thu thực nhận của từng khóa học, điểm đánh giá trung bình và danh sách học viên đang theo học kèm phần trăm tiến độ cụ thể. | `courses`, `enrollments`, `order_items`, `lesson_progress` (Read) | **Should-Have** |
-| **F5.4** | Dashboard thống kê KPI & Báo cáo hệ thống | Admin | Bảng điều khiển quản trị trực quan (tích hợp biểu đồ Chart.js): Thống kê tổng doanh thu toàn sàn, lợi nhuận thực thu của sàn ($30\%$), tổng số học viên đăng ký mới, số khóa học xuất bản, biểu đồ tăng trưởng doanh thu theo tháng và danh sách Top 5 khóa học bán chạy nhất. | `orders`, `order_items`, `users`, `courses`, `enrollments` (Read) | **Must-Have** |
+| **F5.1** | Quản lý ví doanh thu & Lập lệnh rút tiền | Giảng viên | Xem số dư ví khả dụng (`70%` thực thu), cấu hình ngân hàng thụ hưởng, lập yêu cầu rút tiền ($\ge 500.000$đ và $\le wallet\_balance$) trừ ví nguyên tử trong `DB::transaction`, theo dõi trạng thái và xem biên lai Admin gửi. | `instructor_profiles`, `instructor_payouts` | **Must-Have** |
+| **F5.2** | Phê duyệt rút tiền & Hoàn ví tự động | Admin | Xem thông tin ngân hàng thụ hưởng của giảng viên: Duyệt giải ngân kèm **tải ảnh biên lai chuyển khoản (`receipt_image`)**; hoặc Từ chối kèm lý do để hệ thống **tự động hoàn lại tiền vào `wallet_balance`** trong `DB::transaction` + `lockForUpdate()`. | `instructor_payouts`, `instructor_profiles` | **Must-Have** |
+| **F5.3** | Dashboard Giảng viên & Tiến độ Học viên | Giảng viên | Xem 4 thẻ KPI (Ví, Học viên, Sao TB, Khóa đang bán), cảnh báo khóa bị từ chối và màn hình **Tiến độ Học viên (`/instructor/students`)** theo dõi `%` hoàn thành & trạng thái tốt nghiệp của từng học viên. | `courses`, `enrollments`, `lesson_progress`, `certificates` (Read) | **Should-Have** |
+| **F5.4** | Dashboard thống kê KPI & Biểu đồ toàn sàn | Admin | Thống kê Gross Revenue, Net 30%, Tổng người dùng (Học viên / Giảng viên), Việc cần xử lý; biểu đồ **Chart.js** doanh thu 6 tháng & phân bổ danh mục; bảng khóa học chờ duyệt & Top 5 khóa bán chạy. | `orders`, `order_items`, `users`, `courses`, `enrollments`, `instructor_payouts` (Read) | **Must-Have** |
 
 ---
 
 ## 3. MA TRẬN TRUY VẾT TÍNH NĂNG VÀ CƠ SỞ DỮ LIỆU (TRACEABILITY MATRIX)
 
-Bảng ma trận dưới đây chứng minh tính khả thi kỹ thuật tuyệt đối: **Toàn bộ 22 bảng CSDL đã thiết kế đều được sử dụng và bao quát trọn vẹn trong 28 chức năng hệ thống**.
+Hệ thống cơ sở dữ liệu chính thức gồm **21 bảng chuẩn hóa**, 100% đều được sử dụng trực tiếp trên giao diện và mã nguồn Laravel 12.
 
-| STT | Tên Bảng CSDL (22 bảng) | Các Chức năng Tác động (CRUD) | Vai trò trong Hệ thống |
-| :---: | :--- | :--- | :--- |
-| 1 | `users` | F1.1, F1.2, F1.3, F1.4, F1.6, F5.4 | Quản lý định danh và phân quyền người dùng |
-| 2 | `instructor_profiles` | F1.4, F1.5, F2.6, F5.1, F5.2 | Hồ sơ chuyên gia, ví doanh thu và tài khoản ngân hàng |
-| 3 | `categories` | F2.1, F2.3, F3.1 | Phân loại danh mục đào tạo đa cấp |
-| 4 | `courses` | F2.1, F2.2, F3.1, F3.5, F3.6, F5.3, F5.4 | Thực thể trung tâm lưu trữ thông tin khóa học và vòng đời duyệt |
-| 5 | `chapters` | F2.2, F3.2, F4.2, F4.3 | Phân cấp chương học |
-| 6 | `lessons` | F2.2, F3.3, F4.2, F4.3 | Phân cấp bài học và cờ học thử miễn phí |
-| 7 | `lesson_videos` | F2.2, F3.3, F4.2 | Lưu trữ thông tin kỹ thuật và thời lượng video |
-| 8 | `lesson_articles` | F3.3, F4.2 | Lưu trữ nội dung bài học lý thuyết văn bản |
-| 9 | `quizzes` | F3.4, F4.5 | Quy chế bài thi trắc nghiệm (điểm đạt, thời gian làm bài) |
-| 10 | `quiz_questions` | F3.4, F4.5 | Ngân hàng đề thi trắc nghiệm |
-| 11 | `quiz_answers` | F3.4, F4.5 | Các đáp án lựa chọn và cờ đáp án đúng |
-| 12 | `quiz_submissions` | F4.5 | Lịch sử làm bài thi, điểm số và kết quả Đạt/Trượt |
-| 13 | `enrollments` | F2.5, F2.6, F4.1, F4.6, F5.3, F5.4 | Quyền sở hữu khóa học và mốc hoàn thành khóa |
-| 14 | `lesson_progress` | F4.1, F4.2, F4.3, F4.5, F5.3 | Hạt nhân điều khiển mở bài tuần tự và vị trí dừng video (Resume) |
-| 15 | `lesson_notes` | F4.4 | Lưu trữ các ghi chú video gắn với mốc thời gian Timestamp |
-| 16 | `certificates` | F4.6 | Chứng chỉ điện tử và mã tra cứu công khai QR |
-| 17 | `coupons` | F2.4, F2.5, F2.6 | Mã khuyến mãi giảm giá, liên kết đơn hàng và theo dõi số lượt sử dụng |
-| 18 | `orders` | F2.5, F2.6, F2.7, F5.4 | Hóa đơn giao dịch, lưu vết `coupon_id` và tích hợp cổng thanh toán |
-| 19 | `order_items` | F2.5, F2.7, F5.3, F5.4 | Lưu giá lịch sử khóa học tại thời điểm thanh toán |
-| 20 | `instructor_payouts` | F5.1, F5.2 | Yêu cầu và biên lai đối soát rút tiền của giảng viên |
-| 21 | `course_reviews` | F2.2, F4.8 | Đánh giá sao và nhận xét từ học viên |
-| 22 | `lesson_comments` | F4.7 | Thảo luận và hỏi đáp đa tầng lồng nhau dưới bài giảng |
+| STT | Tên Bảng CSDL | Các Chức năng Tác động | Vai trò trong Hệ thống | Trạng thái |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `users` | F1.1–F1.6, F5.4 | Quản lý định danh, vai trò và trạng thái hoạt động | Đã triển khai |
+| 2 | `instructor_profiles` | F1.4, F1.5, F2.6, F5.1, F5.2 | Hồ sơ giảng viên, ví doanh thu 70% & ngân hàng | Đã triển khai |
+| 3 | `categories` | F2.1, F2.3, F3.1 | Cây danh mục đào tạo đa cấp Cha–Con | Đã triển khai |
+| 4 | `courses` | F2.1, F2.2, F3.1, F3.5, F3.6, F5.3, F5.4 | Thông tin khóa học, giá bán & vòng đời duyệt | Đã triển khai |
+| 5 | `chapters` | F2.2, F3.2, F4.2 | Phân cấp chương học | Đã triển khai |
+| 6 | `lessons` | F2.2, F3.3, F4.2, F4.3 | Phân cấp bài học & cờ học thử miễn phí | Đã triển khai |
+| 7 | `lesson_videos` | F2.2, F3.3, F4.2 | Đường dẫn video chính & thời lượng giây | Đã triển khai |
+| 8 | `lesson_articles` | F2.2, F3.3, F4.2 | Lưu nội dung JSON đa khối Studio (Rich-Text, Code, Ôn tập nhanh & Tài liệu đính kèm) | Đã triển khai |
+| 9 | `quizzes` | F3.4, F4.5 | Quy chế đề thi chính thức (điểm đạt, thời gian) | Đã triển khai |
+| 10 | `quiz_questions` | F3.4, F4.5 | Ngân hàng câu hỏi & lời giải thích | Đã triển khai |
+| 11 | `quiz_answers` | F3.4, F4.5 | Các đáp án lựa chọn & cờ đáp án đúng | Đã triển khai |
+| 12 | `quiz_submissions` | F4.5 | Lịch sử nộp bài thi & kết quả chấm điểm | Đã triển khai |
+| 13 | `enrollments` | F2.5, F2.6, F4.1, F4.6, F5.3, F5.4 | Quyền sở hữu khóa học & mốc hoàn thành 100% | Đã triển khai |
+| 14 | `lesson_progress` | F4.1, F4.3, F4.5, F5.3 | Trạng thái hoàn thành từng bài học *(cột `last_watch_second` dự phòng cho Mục 5.3)* | Đã triển khai |
+| 15 | `lesson_notes` | F4.4 | Ghi chú video gắn mốc thời gian `timestamp_second` | Đã triển khai |
+| 16 | `certificates` | F4.6 | Chứng chỉ điện tử & mã tra cứu công khai QR | Đã triển khai |
+| 17 | `coupons` | F2.4, F2.5, F2.6 | Mã giảm giá & đếm lượt sử dụng | Đã triển khai |
+| 18 | `orders` | F2.5, F2.6, F2.7, F5.4 | Hóa đơn giao dịch VNPAY / Miễn phí | Đã triển khai |
+| 19 | `order_items` | F2.5, F2.7, F5.3, F5.4 | Lưu giá lịch sử khóa học tại thời điểm mua | Đã triển khai |
+| 20 | `instructor_payouts` | F5.1, F5.2 | Yêu cầu rút tiền & ảnh biên lai đối soát | Đã triển khai |
+| 21 | `course_reviews` | F2.2, F4.7 | Đánh giá 1–5 sao & phản hồi giảng viên | Đã triển khai |
 
 ---
 
 ## 4. YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS - NFR)
 
-Các yêu cầu phi chức năng được xây dựng bám sát tiêu chuẩn chất lượng phần mềm quốc tế **ISO/IEC 25010**, xác định rõ các chỉ số định lượng và giải pháp kỹ thuật tương ứng trên nền tảng **Laravel & MySQL**:
+Bám sát tiêu chuẩn **ISO/IEC 25010** và khớp 100% với những giải pháp đã hiện thực hóa trong mã nguồn Laravel 12:
 
-```
-                       CÁC TRỤ CỘT PHI CHỨC NĂNG (ISO/IEC 25010)
-  ┌───────────────────────┬───────────────────────┬───────────────────────┐
-  │ 1. HIỆU NĂNG          │ 2. AN TOÀN & BẢO MẬT  │ 3. TIN CẬY & TOÀN VẸN │
-  │    (Performance)      │    (Security)         │    (Reliability)      │
-  ├───────────────────────┼───────────────────────┼───────────────────────┤
-  │ 4. TRẢI NGHIỆM        │ 5. BẢO TRÌ & MỞ RỘNG  │ 6. TÍNH TƯƠNG THÍCH   │
-  │    (Usability & UX)   │    (Maintainability)  │    (Compatibility)    │
-  └───────────────────────┴───────────────────────┴───────────────────────┘
-```
-
----
-
-### 4.1. Hiệu năng & Khả năng Tải (Performance & Scalability)
-
-| Mã YC | Tiêu chí đánh giá | Chỉ số Định lượng Mục tiêu | Giải pháp Kỹ thuật Triển khai trong Laravel & MySQL |
-| :---: | :--- | :--- | :--- |
-| **NFR-01** | Thời gian phản hồi trang (Page Response Time) | $\le 2.0$ giây đối với các trang danh mục, trang chi tiết; $\le 1.0$ giây đối với các thao tác AJAX/API nội bộ. | • Sử dụng kỹ thuật Eager Loading (`with(['chapters.lessons'])`) trong Eloquent ORM nhằm triệt tiêu hoàn toàn vấn đề $N+1$ Query.<br>• Đánh chỉ mục (`INDEX`) trên các cột tìm kiếm và khóa ngoại thường xuyên lọc (`category_id`, `status`, `slug`, `user_id`). |
-| **NFR-02** | Khả năng phát video bài giảng mượt mà | Video bắt đầu phát dưới $1.5$ giây, không giật lag khi chuyển bài. | Tận dụng CDN / lưu trữ đám mây (AWS S3, Cloudinary hoặc nhúng Vimeo/YouTube HLS) để phân tải băng thông máy chủ chính. |
-| **NFR-03** | Khả năng xử lý tác vụ nền (Background Processing) | Thao tác bấm thanh toán và hoàn tất bài học phản hồi ngay lập tức cho người dùng, không bị nghẽn bởi việc gửi mail hay sinh PDF. | Đưa tác vụ gửi Email thông báo hóa đơn và Render file PDF chứng chỉ vào hàng đợi ngầm (**Laravel Queue & Worker** với Database Driver hoặc Redis Driver). |
-| **NFR-04** | Tần suất lưu tiến độ học tập (Progress Beacon) | Không gây quá tải server khi hàng trăm học viên cùng xem video một lúc. | Phía client dùng JavaScript Throttle/Debounce: Chỉ gửi request lưu vị trí giây phát (`last_watch_second`) mỗi 10 giây/lần hoặc khi sự kiện `pause` / `beforeunload` diễn ra. |
-
----
-
-### 4.2. An toàn & Bảo mật Thông tin (Security & Authorization)
-
-| Mã YC | Tiêu chí đánh giá | Tiêu chuẩn Đạt được | Giải pháp Kỹ thuật Triển khai trong Laravel |
-| :---: | :--- | :--- | :--- |
-| **NFR-05** | Mã hóa mật khẩu người dùng | Mật khẩu không bao giờ lưu dưới dạng văn bản thô (Plain text). | Sử dụng cơ chế băm mật khẩu chuẩn công nghiệp **Bcrypt** (`Hash::make()`) với hệ số work factor mặc định của Laravel. |
-| **NFR-06** | Phòng chống các lỗ hổng Web phổ biến (OWASP Top 10) | Triệt tiêu nguy cơ tấn công SQL Injection, Cross-Site Scripting (XSS), và CSRF. | • **Chống SQLi:** 100% truy vấn cơ sở dữ liệu qua Eloquent ORM và Query Builder sử dụng cơ chế Prepared Statements (PDO Parameter Binding).<br>• **Chống CSRF:** Mọi form HTML và request POST/PUT/DELETE bắt buộc phải có `@csrf` token xác thực.<br>• **Chống XSS:** Blade Template tự động escape ký tự HTML bằng thẻ `{{ $data }}`. Riêng nội dung bài giảng rich text phải qua bộ lọc HTMLPurifier. |
-| **NFR-07** | Bảo mật giao dịch cổng thanh toán | Chống gian lận thay đổi số tiền hoặc giả mạo kết quả thanh toán từ cổng ngoài. | • Áp dụng mã hóa băm chữ ký điện tử **HMAC-SHA512** đối chiếu giữa dữ liệu gửi sang VNPAY và dữ liệu nhận về qua IPN Webhook.<br>• Kiểm tra số tiền trả về từ ngân hàng phải khớp đúng với `orders.final_amount` trước khi cấp quyền ghi danh. |
-| **NFR-08** | Phân quyền truy cập tài nguyên (Authorization & RBAC) | Học viên không thể xem bài học chưa mua; Giảng viên chỉ sửa được khóa học của chính mình. | Sử dụng **Laravel Policies / Gates** (`CoursePolicy`, `LessonPolicy`) để kiểm tra quyền sở hữu và quyền truy cập trước khi thực thi Controller Action. |
-| **NFR-09** | Giới hạn tần suất request (Rate Limiting) | Ngăn chặn tấn công Brute-Force mật khẩu và spam bình luận/đơn hàng. | Kích hoạt middleware `throttle:60,1` (tối đa 60 request/phút) và `throttle:5,1` đối với endpoint Đăng nhập. |
-
----
-
-### 4.3. Tính Toàn vẹn & Độ tin cậy (Reliability & Integrity)
-
-| Mã YC | Tiêu chí đánh giá | Mục tiêu | Giải pháp Kỹ thuật Triển khai |
-| :---: | :--- | :--- | :--- |
-| **NFR-10** | Tính nguyên tử trong giao dịch tài chính (ACID) | Không bao giờ xảy ra tình trạng: Trừ tiền thành công nhưng không tạo được ghi danh, hoặc ví giảng viên không nhận được tiền. | Sử dụng cơ chế Transaction cơ sở dữ liệu: `DB::transaction(function () { ... })`. Nếu có bất kỳ bước nào phát sinh lỗi, toàn bộ dữ liệu sẽ tự động Rollback về trạng thái ban đầu. |
-| **NFR-11** | Tính duy nhất của việc ghi danh (Double Spending / Enrollment) | Một học viên không thể mua trùng một khóa học 2 lần. | Thiết lập chỉ mục duy nhất `UNIQUE KEY (user_id, course_id)` trên bảng `enrollments`, kết hợp kiểm tra tiền điều kiện ở tầng nghiệp vụ. |
-| **NFR-12** | Xử lý lỗi mềm và Nhật ký hệ thống (Graceful Error Handling & Logging) | Không để lộ thông tin nhạy cảm của hệ thống (Database Schema, Stack Trace) ra màn hình người dùng khi gặp sự cố. | Bật chế độ `APP_DEBUG=false` trên môi trường triển khai; cấu hình trang lỗi thân thiện (`404.blade.php`, `500.blade.php`); toàn bộ ngoại lệ lỗi được ghi nhận chi tiết vào file log thông qua Monolog (`storage/logs/laravel.log`). |
-
----
-
-### 4.4. Trải nghiệm & Khả năng Sử dụng (Usability & UX/UI)
-
-| Mã YC | Tiêu chí đánh giá | Tiêu chuẩn Trải nghiệm | Giải pháp Thiết kế Giao diện |
-| :---: | :--- | :--- | :--- |
-| **NFR-13** | Thiết kế tương thích đa thiết bị (Responsive Web Design) | Hiển thị tối ưu và liền mạch trên các kích thước màn hình phổ biến: Màn hình máy tính (Desktop $\ge 1200px$), Máy tính bảng (Tablet $768px - 1024px$) và Điện thoại di động (Mobile $\le 767px$). | Xây dựng giao diện dựa trên hệ thống CSS hiện đại (Bootstrap 5 / Tailwind CSS), thanh bên danh sách bài học tự động thu gọn dạng Drawer trên di động. |
-| **NFR-14** | Trải nghiệm phòng học tập trung (Distraction-Free Mode) | Tối đa hóa diện tích hiển thị bài giảng, không gây phân tâm cho người học. | Cung cấp nút ẩn/hiện thanh giáo trình Sidebar, phím tắt điều khiển nhanh video (Phím Space: Tạm dừng/Phát; Phím mũi tên: Tua tới/lui 5 giây). |
-| **NFR-15** | Phản hồi trạng thái thao tác tức thì (Instant Feedback) | Người dùng luôn nhận được phản hồi trực quan khi hệ thống đang xử lý dữ liệu. | Tích hợp thông báo Toast popup nổi (SweetAlert2 hoặc Toastr) khi thêm khóa học, áp mã coupon thành công hoặc thông báo lỗi nhập liệu rõ ràng ngay dưới từng ô input form. |
-
----
-
-### 4.5. Khả năng Bảo trì & Mở rộng Mã nguồn (Maintainability & Clean Architecture)
-
-| Mã YC | Tiêu chí đánh giá | Chuẩn mực Kỹ thuật | Giải pháp Triển khai trong Dự án Laravel |
-| :---: | :--- | :--- | :--- |
-| **NFR-16** | Tuân thủ chuẩn mực lập trình (Coding Standards) | Toàn bộ mã nguồn backend tuân thủ nghiêm ngặt theo tiêu chuẩn mã nguồn PHP quốc tế **PSR-12**. | Đặt tên Class dạng `PascalCase`, method/function dạng `camelCase`, biến và bảng CSDL dạng `snake_case`. Sử dụng công cụ Laravel Pint / PHP_CodeSniffer để định dạng mã nguồn. |
-| **NFR-17** | Kiến trúc phân tách tầng trách nhiệm (Separation of Concerns) | Controller thanh gọn (Skinny Controllers), không viết nghiệp vụ phức tạp trực tiếp trong Controller. | • Tách tầng kiểm tra dữ liệu đầu vào sang **Form Request Classes** (`CreateCourseRequest`, `CheckoutRequest`).<br>• Tách nghiệp vụ tính toán dòng tiền, thanh toán và xử lý tiến độ sang **Service Classes** (`PaymentService`, `CourseProgressService`). |
-| **NFR-18** | Tự động hóa khởi tạo và dữ liệu mẫu (Database Seeding) | Dễ dàng cài đặt và chạy thử nghiệm hệ thống chỉ với một câu lệnh terminal. | Xây dựng đầy đủ các file `DatabaseMigrations` cho 22 bảng và `DatabaseSeeder` sinh dữ liệu mẫu hợp lý cho tài khoản Admin, Giảng viên, Học viên và các khóa học demo. |
-
----
-
-### 4.6. Tính Tương thích Môi trường (Compatibility)
-
-| Mã YC | Tiêu chí | Môi trường Hỗ trợ |
+| Mã YC | Nhóm chất lượng | Mục tiêu & Giải pháp Kỹ thuật đã Triển khai |
 | :---: | :--- | :--- |
-| **NFR-19** | Tương thích Trình duyệt (Browser Compatibility) | Hoạt động ổn định trên các trình duyệt hiện đại phổ biến nhất hiện nay: Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari (phiên bản không quá 2 năm gần nhất). |
-| **NFR-20** | Môi trường Máy chủ & Ngôn ngữ (Server Environment) | • Ngôn ngữ: PHP phiên bản $\ge 8.2$.<br>• Hệ quản trị CSDL: MySQL phiên bản $\ge 8.0$ hoặc MariaDB phiên bản $\ge 10.5$ (hỗ trợ đầy đủ kiểu JSON, Regex và khóa ngoại InnoDB).<br>• Web Server: Nginx hoặc Apache có bật module `mod_rewrite`. |
+| **NFR-01** | Hiệu năng (Performance) | Triệt tiêu truy vấn $N+1$ bằng Eager Loading (`with(['chapters.lessons...'])`), sử dụng `withCount()` và đánh chỉ mục `UNIQUE` / `FOREIGN KEY` trên MySQL InnoDB. |
+| **NFR-02** | Bảo mật Mật khẩu & Phiên | Mã hóa mật khẩu 1 chiều bằng **Bcrypt** (`Hash::make()`), xác thực phiên Laravel Session, tự động chặn tài khoản `status = 'banned'`. |
+| **NFR-03** | Phòng chống OWASP (SQLi, CSRF, XSS) | • **SQLi:** 100% truy vấn qua Eloquent ORM / PDO Parameter Binding.<br>• **CSRF:** Mọi form và request AJAX đều kiểm tra `@csrf` / `X-CSRF-TOKEN`.<br>• **XSS:** Blade auto-escape `{{ }}` và bộ lọc an toàn `Lesson::sanitizeRichText()` (loại bỏ `<script>`, thuộc tính `on*`, liên kết `javascript:`) cho nội dung Rich-Text trong Lesson Studio. |
+| **NFR-04** | Bảo mật Thanh toán VNPAY | Xác thực chữ ký số **HMAC-SHA512** theo chuẩn VNPAY v2.1.0, thiết lập `vnp_CreateDate` & `vnp_ExpireDate` theo múi giờ `Asia/Ho_Chi_Minh`, đối chiếu `vnp_Amount` khớp giá trị đơn hàng. |
+| **NFR-05** | Toàn vẹn Giao dịch (ACID & Idempotency) | Áp dụng `DB::transaction()` kết hợp `lockForUpdate()` cho thanh toán chia doanh thu 70/30, trừ ví tạo lệnh rút tiền, từ chối hoàn ví và đồng bộ câu hỏi Quiz — chống cộng/hoàn tiền 2 lần khi bấm đúp hoặc F5. |
+| **NFR-06** | Kiểm soát Truy cập (Authorization) | Kiểm tra vai trò & quyền sở hữu dữ liệu ở tầng Controller (Giảng viên chỉ sửa khóa của chính mình; khóa `pending` tự chuyển chỉ đọc `403`; Học viên chưa ghi danh không vào được phòng học; Admin không thể tự khóa chính mình). |
+| **NFR-07** | Khả năng Sử dụng & Responsive | Giao diện **Tailwind CSS + Alpine.js** tương thích Desktop/Tablet/Mobile; Phòng học nền tối `#0B0F19` chống mỏi mắt; lưu ghi chú AJAX không tải lại video. |
+| **NFR-08** | Kiểm thử & Khả năng Bảo trì | Tuân thủ chuẩn MVC & PSR-12; trang bị bộ **20 kịch bản kiểm thử tự động PHPUnit** (phủ Auth, Admin, Student, VNPAY, Lesson Studio, Rich-Text XSS và vòng đời E2E toàn trình). |
 
 ---
 
-## 5. HƯỚNG DẪN KẾ THỪA CHO CÁC MÔ HÌNH THIẾT KẾ TIẾP THEO
+## 5. ĐỊNH HƯỚNG PHÁT TRIỂN TƯƠNG LAI (CHƯƠNG 5 — MỤC 5.3)
 
-Tài liệu này được định dạng để bạn sử dụng trực tiếp làm đầu vào chuẩn cho các giai đoạn thiết kế tiếp theo trong báo cáo:
-
-1. **Vẽ Sơ đồ Phân rã Chức năng (BFD):**  
-   Sao chép trực tiếp cây phân cấp tại **Mục 1** vào công cụ vẽ (như Visual Paradigm, Draw.io hoặc StarUML). Cây đã được phân rã đúng 3 cấp chuẩn khoa học.
-2. **Viết Đặc tả Use Case chi tiết:**  
-   Mỗi mã chức năng (`F1.1` đến `F5.4`) tương ứng với một Use Case. Cột *"Mô tả Chi tiết Nghiệp vụ & Xử lý Hệ thống"* cung cấp sẵn Tiền điều kiện, Luồng sự kiện chính và Hậu điều kiện của Use Case đó.
-3. **Vẽ Sơ đồ Hoạt động (Activity Diagram) & Tuần tự (Sequence Diagram):**  
-   Nên chọn **4 luồng nghiệp vụ đinh** sau đây để vẽ nhằm đạt điểm số tối đa khi phản biện:
-   * **Luồng 1:** Đặt hàng, Thanh toán qua Cổng VNPAY và Kích hoạt ghi danh tự động (`F2.5`, `F2.6`).
-   * **Luồng 2:** Học bài giảng video, Lưu vị trí dừng và Mở khóa bài tuần tự (`F4.2`, `F4.3`).
-   * **Luồng 3:** Làm bài thi Quiz và Tự động cấp Chứng chỉ điện tử PDF (`F4.5`, `F4.6`).
-   * **Luồng 4:** Giảng viên gửi duyệt và Admin kiểm duyệt/xuất bản khóa học (`F3.5`, `F3.6`).
-4. **Đưa Yêu cầu Phi chức năng vào Báo cáo:**  
-   Toàn bộ nội dung tại **Mục 4** có thể sao chép trực tiếp vào chương *"Yêu cầu phi chức năng của hệ thống"* trong báo cáo Word, giúp thuyết phục hội đồng về tính chuyên nghiệp, an toàn thông tin và tính thực tế của phần mềm.
+Các tính năng mở rộng cho giai đoạn phát triển tiếp theo (sẽ được trình bày rõ tại **Chương 5 — Mục 5.3** trong quyển luận văn):
+1. **Thảo luận & Hỏi đáp đa tầng dưới bài học (Nested Q&A):** Thiết kế bổ sung bảng `lesson_comments` (có khóa ngoại đệ quy `parent_id`) để xây dựng diễn đàn hỏi đáp đa tầng ngay trong phòng học.
+2. **Theo dõi thời lượng xem video tự động & Học tuần tự (Sequential Engine / Resume Playback):** Tự động gửi beacon cập nhật `lesson_progress.last_watch_second`, yêu cầu xem $\ge 80\%$ video để mở khóa bài kế tiếp.
+3. **Thông báo Email tự động & Hàng đợi nền (Laravel Queue):** Gửi email hóa đơn thanh toán, thông báo kết quả duyệt khóa học và xuất file PDF chứng chỉ đính kèm bằng `dompdf` chạy ngầm.
+4. **Hỗ trợ chuyển đổi/nâng cấp vai trò & Hoàn tiền tự động:** Bổ sung quy trình xét duyệt hồ sơ nâng cấp tài khoản, hoàn tiền trong 7 ngày và gợi ý khóa học cá nhân hóa bằng AI.
